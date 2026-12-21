@@ -1,0 +1,62 @@
+{
+  "id": "winter-hearth-light",
+  "label": "冬日暖雪",
+  "mode": "light",
+  "seeds": {
+    "background": "#F4F8FD",
+    "foreground": "#1C2940",
+    "primary": "#2B62C6",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#1F57A6",
+    "sidebar": "#E9F1FA",
+    "card": "#FFFFFF",
+    "homeGlow": "#82CBFF48",
+    "border": "#4D88CF33",
+    "cardBorder": "#5496E65C",
+    "link": "#2460BD",
+    "success": "#1C7A58",
+    "warning": "#A36214",
+    "error": "#BE3B4E",
+    "sidebarStrong": "#DFEAFA",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#3D73BA52",
+    "cardBorderStrong": "#3874C46B"
+  },
+  "syntax": {
+    "comment": "#5F7596",
+    "punctuation": "#546885",
+    "property": "#1E60A6",
+    "deleted": "#BE3B4E",
+    "inserted": "#1C7A58",
+    "tag": "#B84B5D",
+    "constant": "#A65A16",
+    "number": "#AD5E14",
+    "string": "#1F7354",
+    "attrName": "#965A14",
+    "builtin": "#1A6D88",
+    "operator": "#405573",
+    "variable": "#1C2940",
+    "attrValue": "#1F7354",
+    "keyword": "#6D46B8",
+    "function": "#225CB0",
+    "className": "#965812",
+    "regex": "#18736D"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

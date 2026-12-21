@@ -1,0 +1,18 @@
+{
+  "winter-hearth-activity-state": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File hooks\\theme_state.ps1 -Event PreInvocation",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File hooks\\theme_state.ps1 -Event Stop -DelaySeconds 180",
+        "timeout": 10
+      }
+    ]
+  }
+}

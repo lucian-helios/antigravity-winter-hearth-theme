@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes snowDriftA {
+        0% { transform: translate(0px, -40px); opacity: 0; }
+        12% { opacity: 0.82; }
+        88% { opacity: 0.65; }
+        100% { transform: translate(30px, 1040px); opacity: 0; }
+      }
+      @keyframes snowDriftB {
+        0% { transform: translate(0px, -50px); opacity: 0; }
+        15% { opacity: 0.65; }
+        85% { opacity: 0.5; }
+        100% { transform: translate(-24px, 1050px); opacity: 0; }
+      }
+      @keyframes auroraWave {
+        0%, 100% { transform: translateX(0px) skewX(0deg); opacity: 0.62; }
+        50% { transform: translateX(14px) skewX(-3deg); opacity: 0.94; }
+      }
+      @keyframes chandelierGlow {
+        0%, 100% { opacity: 0.78; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.06); }
+      }
+      @keyframes chandelierSway {
+        0%, 100% { transform: rotate(-1.2deg); }
+        50% { transform: rotate(1.3deg); }
+      }
+      @keyframes starTwinkle {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.96; }
+      }
+      .snow-a { animation: snowDriftA 18s linear infinite; }
+      .snow-b { animation: snowDriftB 24s linear infinite; }
+      .snow-c { animation: snowDriftA 21s linear infinite; animation-delay: -9s; }
+      .snow-d { animation: snowDriftB 27s linear infinite; animation-delay: -14s; }
+      .aurora-l { transform-origin: 180px 140px; animation: auroraWave 11s ease-in-out infinite; }
+      .aurora-r { transform-origin: 1420px 150px; animation: auroraWave 13s ease-in-out infinite; animation-delay: -5s; }
+      .lamp-sway { transform-origin: 152px 86px; animation: chandelierSway 7.5s ease-in-out infinite; }
+      .lamp-glow { transform-origin: 152px 264px; animation: chandelierGlow 4.6s ease-in-out infinite; }
+      .win-glow  { transform-origin: 1480px 520px; animation: chandelierGlow 5.6s ease-in-out infinite; }
+      .tw-1 { animation: starTwinkle 4.2s ease-in-out infinite; }
+      .tw-2 { animation: starTwinkle 5.8s ease-in-out infinite; animation-delay: -2.1s; }
+      @media (max-width: 1080px) {
+        .edge-l, .edge-r { opacity: 0.78; }
+      }
+      @media (max-width: 860px) {
+        .edge-l, .edge-r { opacity: 0.52; }
+      }
+      @media (max-width: 680px) {
+        .edge-l, .edge-r { opacity: 0.3; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .snow-a, .snow-b, .snow-c, .snow-d, .aurora-l, .aurora-r, .lamp-sway, .lamp-glow, .win-glow, .tw-1, .tw-2 {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <!-- Edge Fade Masks: regal Snezhnaya architecture along edges, spotless center -->
+    <linearGradient id="leftFadeSnD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rightFadeSnD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="snMaskLD"><rect x="0" y="0" width="470" height="1000" fill="url(#leftFadeSnD)"/></mask>
+    <mask id="snMaskRD"><rect x="1130" y="0" width="470" height="1000" fill="url(#rightFadeSnD)"/></mask>
+
+    <!-- Polar Night Atmospheric Gradients -->
+    <linearGradient id="polarWashL" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#0A1024" stop-opacity="0.94"/>
+      <stop offset="52%" stop-color="#15203B" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#141824" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="polarWashR" x1="1" y1="0" x2="0" y2="0.2">
+      <stop offset="0%" stop-color="#0B1226" stop-opacity="0.94"/>
+      <stop offset="52%" stop-color="#16223D" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#141824" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Snezhnaya Polar Aurora Gradients -->
+    <linearGradient id="auroraRibbon1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#76F0FF" stop-opacity="0.46"/>
+      <stop offset="48%" stop-color="#6EB6FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#9E82F5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="auroraRibbon2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8AEEFF" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#75A6FA" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#B084F7" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Imperial Palace Materials -->
+    <linearGradient id="palaceStoneD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#223052"/>
+      <stop offset="55%" stop-color="#18223C"/>
+      <stop offset="100%" stop-color="#11182C"/>
+    </linearGradient>
+    <linearGradient id="domeBlueD" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4A72B8"/>
+      <stop offset="50%" stop-color="#26407A"/>
+      <stop offset="100%" stop-color="#16254D"/>
+    </linearGradient>
+    <linearGradient id="gildedGoldD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="52%" stop-color="#EBB45B"/>
+      <stop offset="100%" stop-color="#A86E28"/>
+    </linearGradient>
+    <linearGradient id="iceCrystalBgD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D9F2FF" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#7CB8F0" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#355B9E" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="cathedralGlassD" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#A8E2FF" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#FFE1A6" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E69545" stop-opacity="0.48"/>
+    </linearGradient>
+    <radialGradient id="goldLampHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFE09C" stop-opacity="0.82"/>
+      <stop offset="32%" stop-color="#F0A854" stop-opacity="0.36"/>
+      <stop offset="70%" stop-color="#78B8F5" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#141824" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowRidgeD" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#DCEBFF"/>
+      <stop offset="62%" stop-color="#9BB7DC"/>
+      <stop offset="100%" stop-color="#5B749E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= LEFT EDGE: ZAPOLYARNY PALACE ARCHWAY & AURORA ================= -->
+  <svg class="edge-l" x="0" y="0" width="32%" height="100%" viewBox="0 0 470 1000" preserveAspectRatio="xMinYMid slice">
+  <g mask="url(#snMaskLD)">
+    <rect x="0" y="0" width="470" height="1000" fill="url(#polarWashL)"/>
+
+    <!-- Polar Aurora Borealis Ribbon sweeping across upper-left night sky -->
+    <g class="aurora-l">
+      <path d="M-20 40 C80 120 190 60 320 140 C370 172 410 195 450 215 L450 310 C360 270 250 200 130 230 C60 248 15 220 -20 180 Z" fill="url(#auroraRibbon1)"/>
+      <path d="M-20 10 C60 72 175 18 295 86 C345 114 390 132 430 145 L430 205 C355 180 255 130 145 155 C75 170 25 140 -20 105 Z" fill="url(#auroraRibbon1)" opacity="0.72"/>
+    </g>
+
+    <!-- Polar Stars & Cryo 4-point Star Glints -->
+    <g fill="#E6F2FF">
+      <circle class="tw-1" cx="258" cy="76" r="2.0"/>
+      <circle class="tw-2" cx="332" cy="142" r="1.7"/>
+      <circle class="tw-1" cx="284" cy="368" r="1.5"/>
+      <path class="tw-2" d="M294 102 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z" fill="#D4F2FF"/>
+      <path class="tw-1" d="M214 410 l1.6 4.8 l4.8 1.6 l-4.8 1.6 l-1.6 4.8 l-1.6 -4.8 l-4.8 -1.6 l4.8 -1.6 Z" fill="#FFECC2"/>
+    </g>
+
+    <!-- Distant Snezhnaya Onion-Dome Palace Silhouette (Left Horizon) -->
+    <g opacity="0.68">
+      <!-- Slender Russian-Gothic Spire & Onion Dome -->
+      <path d="M216 580 L216 542" stroke="url(#gildedGoldD)" stroke-width="2.2"/>
+      <path d="M216 534 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#FFE6A3"/>
+      <path d="M216 572 C202 588 190 604 192 622 C194 636 204 644 216 644 C228 644 238 636 240 622 C242 604 230 588 216 572 Z" fill="url(#domeBlueD)" stroke="#8EB8EE" stroke-width="1.3"/>
+      <rect x="190" y="644" width="52" height="220" fill="#18233E" stroke="#3E5888" stroke-width="1.2"/>
+      <!-- Glowing palace lancet windows -->
+      <path d="M204 676 Q216 660 228 676 L228 718 L204 718 Z" fill="#FFE0A3" opacity="0.55"/>
+      <path d="M204 744 Q216 728 228 744 L228 784 L204 784 Z" fill="#A6DCFF" opacity="0.4"/>
+      <!-- Secondary smaller dome -->
+      <path d="M274 638 L274 612" stroke="url(#gildedGoldD)" stroke-width="1.8"/>
+      <path d="M274 634 C264 645 256 656 258 670 C259 680 266 686 274 686 C282 686 289 680 290 670 C292 656 284 645 274 634 Z" fill="url(#domeBlueD)" stroke="#7EA6DB" stroke-width="1.1"/>
+      <rect x="256" y="686" width="36" height="178" fill="#151F38"/>
+    </g>
+
+    <!-- Warm Candlelight Halo Behind Hanging Imperial Chandelier -->
+    <circle class="lamp-glow" cx="152" cy="264" r="185" fill="url(#goldLampHalo)"/>
+
+    <!-- Hanging Snezhnaya Imperial Brass & Cryo-Crystal Chandelier -->
+    <g class="lamp-sway">
+      <line x1="152" y1="86" x2="152" y2="196" stroke="url(#gildedGoldD)" stroke-width="2.6"/>
+      <!-- Ornate top crown ring -->
+      <path d="M134 208 Q152 190 170 208 Z" fill="url(#gildedGoldD)" stroke="#5E401A" stroke-width="1.3"/>
+      <!-- Hexagonal frosted palace lantern with Cryo diamond filigree -->
+      <path d="M132 210 L172 210 L166 284 L138 284 Z" fill="url(#cathedralGlassD)" stroke="url(#gildedGoldD)" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M152 214 L164 247 L152 280 L140 247 Z" fill="none" stroke="#FFF4D1" stroke-width="1.6" opacity="0.88"/>
+      <ellipse cx="152" cy="249" rx="9" ry="16" fill="#FFFDF2" opacity="0.92"/>
+      <!-- Bottom gilded finial & dangling ice crystal -->
+      <path d="M136 284 L168 284 L152 302 Z" fill="url(#gildedGoldD)" stroke="#5E401A" stroke-width="1.2"/>
+      <path d="M152 302 L157 318 L152 332 L147 318 Z" fill="url(#iceCrystalBgD)" stroke="#CBEAFF" stroke-width="1.1"/>
+    </g>
+
+    <!-- Foreground Left Zapolyarny Palace Gothic Archway & Ribbed Stone Pillar -->
+    <g>
+      <!-- Soaring cathedral arch sweeping from left pillar across top-left -->
+      <path d="M-10 -10 L355 -10 C285 45 210 100 158 178 C124 230 104 300 98 380 L98 1010 L-10 1010 Z" fill="url(#palaceStoneD)" stroke="#5470A3" stroke-width="2"/>
+      <!-- Inner Gothic ribbed trim + imperial gold line -->
+      <path d="M320 -10 C252 46 184 98 136 172 C104 222 84 290 78 374 L78 1010" fill="none" stroke="url(#gildedGoldD)" stroke-width="2.4" opacity="0.82"/>
+      <path d="M294 -10 C230 42 164 94 118 164 C88 210 68 278 62 362 L62 1010" fill="none" stroke="#85AEE6" stroke-width="1.5" opacity="0.55"/>
+      <!-- Cryo 8-point snowflake medallion carved into spandrel -->
+      <g transform="translate(56, 84)" stroke="url(#gildedGoldD)" stroke-width="1.6" fill="none" opacity="0.82">
+        <circle cx="0" cy="0" r="28"/>
+        <path d="M0 -24 L0 24 M-24 0 L24 0 M-17 -17 L17 17 M17 -17 L-17 17"/>
+        <path d="M0 -14 L6 0 L0 14 L-6 0 Z" fill="#9BD8FF" fill-opacity="0.45"/>
+      </g>
+      <!-- Faceted ice crystals & snow drifts clustering along pillar base -->
+      <path d="M-10 818 L48 776 L88 848 L142 802 L182 888 L244 856 L290 1010 L-10 1010 Z" fill="url(#iceCrystalBgD)" stroke="#B5E0FF" stroke-width="1.6" opacity="0.72"/>
+      <path d="M-10 924 C76 896 178 906 286 952 C340 976 388 992 426 1010 L-10 1010 Z" fill="#1B2642"/>
+      <path d="M-10 926 C78 898 180 910 282 954 C242 956 186 944 118 944 C56 944 16 952 -10 960 Z" fill="url(#snowRidgeD)" opacity="0.55"/>
+    </g>
+  </g>
+  <g fill="#EAF4FF" opacity="0.84">
+    <g class="snow-a">
+      <circle cx="96" cy="120" r="3.2"/>
+      <circle cx="228" cy="340" r="2.3"/>
+      <circle cx="144" cy="620" r="2.9"/>
+      <circle cx="304" cy="780" r="2.0" opacity="0.6"/>
+      <circle cx="58" cy="860" r="2.6"/>
+    </g>
+    <g class="snow-b">
+      <circle cx="186" cy="60" r="2.4" fill="#FFE8C2"/>
+      <circle cx="72" cy="430" r="3.0"/>
+      <circle cx="276" cy="240" r="1.9" opacity="0.65"/>
+      <circle cx="204" cy="740" r="2.5"/>
+    </g>
+  </g>
+  </svg>
+
+  <!-- ================= RIGHT EDGE: ZAPOLYARNY PALACE DOMES & STAINED GLASS ================= -->
+  <svg class="edge-r" x="68%" y="0" width="32%" height="100%" viewBox="0 0 470 1000" preserveAspectRatio="xMaxYMid slice">
+  <g transform="translate(-1130, 0)">
+  <g mask="url(#snMaskRD)">
+    <rect x="1130" y="0" width="470" height="1000" fill="url(#polarWashR)"/>
+
+    <!-- Polar Aurora Ribbon upper-right -->
+    <g class="aurora-r">
+      <path d="M1620 35 C1510 120 1395 62 1270 142 C1222 172 1182 198 1148 218 L1148 312 C1238 272 1352 204 1472 232 C1542 248 1586 218 1620 178 Z" fill="url(#auroraRibbon2)"/>
+    </g>
+
+    <!-- Stars -->
+    <g fill="#E8F3FF">
+      <circle class="tw-2" cx="1312" cy="96" r="2.0"/>
+      <circle class="tw-1" cx="1248" cy="186" r="1.7"/>
+      <circle class="tw-2" cx="1352" cy="284" r="1.6"/>
+      <path class="tw-1" d="M1344 134 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z" fill="#FFECC2"/>
+    </g>
+
+    <!-- Grand Snezhnaya Onion-Dome Towers Silhouette (Right Midground) -->
+    <g opacity="0.82">
+      <!-- Tall Central Zapolyarny Spire -->
+      <line x1="1386" y1="218" x2="1386" y2="278" stroke="url(#gildedGoldD)" stroke-width="2.8"/>
+      <path d="M1386 206 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5 Z" fill="#FFF0B8"/>
+      <!-- Imperial Onion Dome with vertical frost ribs -->
+      <path d="M1386 270 C1364 294 1344 316 1348 344 C1352 366 1368 378 1386 378 C1404 378 1420 366 1424 344 C1428 316 1408 294 1386 270 Z" fill="url(#domeBlueD)" stroke="#A6D4FF" stroke-width="1.8"/>
+      <path d="M1386 274 C1374 304 1368 338 1372 376 M1386 274 C1398 304 1404 338 1400 376 M1386 274 L1386 376" fill="none" stroke="#E0F2FF" stroke-width="1.3" opacity="0.62"/>
+      <!-- Snow dusting on upper dome curve -->
+      <path d="M1386 270 C1372 286 1358 302 1353 320 C1368 312 1386 312 1419 320 C1414 302 1400 286 1386 270 Z" fill="#E6F3FF" opacity="0.72"/>
+      <!-- Gilded drum & Gothic colonnade -->
+      <rect x="1346" y="378" width="80" height="22" fill="url(#gildedGoldD)" opacity="0.88"/>
+      <rect x="1342" y="400" width="88" height="390" fill="url(#palaceStoneD)" stroke="#4F6C9E" stroke-width="1.6"/>
+      <!-- Slender palace glowing lancet windows -->
+      <path d="M1358 438 Q1370 420 1382 438 L1382 510 L1358 510 Z" fill="url(#cathedralGlassD)" opacity="0.82"/>
+      <path d="M1392 438 Q1404 420 1416 438 L1416 510 L1392 510 Z" fill="url(#cathedralGlassD)" opacity="0.82"/>
+    </g>
+
+    <!-- Warm Imperial Window Glow -->
+    <circle class="win-glow" cx="1495" cy="540" r="245" fill="url(#goldLampHalo)" opacity="0.72"/>
+
+    <!-- Foreground Right Zapolyarny Cathedral Arch & Tall Diamond Stained-Glass Window -->
+    <g>
+      <path d="M1610 -10 L1275 -10 C1348 48 1420 104 1468 182 C1500 234 1518 302 1522 384 L1522 1010 L1610 1010 Z" fill="url(#palaceStoneD)" stroke="#5470A3" stroke-width="2"/>
+      <path d="M1310 -10 C1378 46 1446 100 1492 174 C1522 224 1540 292 1544 374 L1544 1010" fill="none" stroke="url(#gildedGoldD)" stroke-width="2.4" opacity="0.82"/>
+      <!-- Tall glowing Gothic lancet window embedded on far-right wall -->
+      <path d="M1486 462 Q1538 394 1590 462 L1590 724 L1486 724 Z" fill="url(#cathedralGlassD)" stroke="url(#gildedGoldD)" stroke-width="3.2"/>
+      <!-- Diamond frost lattice mullions inside palace window -->
+      <g stroke="#243152" stroke-width="2.4" opacity="0.78">
+        <line x1="1538" y1="418" x2="1538" y2="724"/>
+        <line x1="1486" y1="532" x2="1590" y2="532"/>
+        <line x1="1486" y1="628" x2="1590" y2="628"/>
+        <path d="M1538 456 L1576 532 L1538 608 L1500 532 Z" fill="none"/>
+      </g>
+      <!-- Glacial crystal cluster & snow drift lower-right -->
+      <path d="M1610 806 L1548 764 L1504 838 L1456 798 L1412 886 L1356 854 L1306 1010 L1610 1010 Z" fill="url(#iceCrystalBgD)" stroke="#B5E0FF" stroke-width="1.6" opacity="0.74"/>
+      <path d="M1610 924 C1524 896 1422 908 1314 954 C1260 976 1212 992 1174 1010 L1610 1010 Z" fill="#1B2642"/>
+      <path d="M1610 926 C1522 898 1420 910 1318 954 C1358 956 1414 944 1482 944 C1544 944 1584 952 1610 960 Z" fill="url(#snowRidgeD)" opacity="0.55"/>
+    </g>
+  </g>
+  <g fill="#EAF4FF" opacity="0.84">
+    <g class="snow-c">
+      <circle cx="1504" cy="140" r="3.1"/>
+      <circle cx="1370" cy="380" r="2.4" fill="#FFE8C2"/>
+      <circle cx="1456" cy="660" r="2.8" fill="#FFE8C2"/>
+      <circle cx="1290" cy="520" r="1.8" opacity="0.58"/>
+      <circle cx="1542" cy="840" r="2.5"/>
+    </g>
+    <g class="snow-d">
+      <circle cx="1414" cy="80" r="2.2"/>
+      <circle cx="1528" cy="420" r="2.9"/>
+      <circle cx="1328" cy="760" r="2.3" opacity="0.65"/>
+      <circle cx="1480" cy="280" r="2.0"/>
+    </g>
+  </g>
+  </g>
+  </svg>
+</svg>

@@ -1,0 +1,471 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      /* Working State for Kuudere Pixel Anastasya at upper-right of the winter composer box (Light Mode):
+         - One-shot bottom-to-top freezing crystallization of the 3-pronged Cryo Diamond Throne and hovering ice desk
+         - Anastasya settles into her desk-writing pose and stays continuously working with animated quill pen */
+      @keyframes showStandWait {
+        0%, 99% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes showSit {
+        0%, 99% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes standLift {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-6px); }
+      }
+      @keyframes sitGlideIn {
+        0%, 55% { transform: translateY(9px); }
+        100% { transform: translateY(0px); }
+      }
+      @keyframes sitWorkBreath {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-1.2px); }
+      }
+
+      /* Bottom-to-top one-shot freezing crystallization of the Floating 3-Pronged Cryo Diamond Throne */
+      @keyframes freezeFrost {
+        0% { opacity: 0; transform: scale(0.14, 0.35); }
+        100% { opacity: 1; transform: scale(1, 1); }
+      }
+      @keyframes freezeTier1 {
+        0%, 22% { opacity: 0; transform: scaleY(0.06); }
+        100% { opacity: 1; transform: scaleY(1); }
+      }
+      @keyframes freezeTier2 {
+        0%, 42% { opacity: 0; transform: scaleY(0.06); }
+        100% { opacity: 1; transform: scaleY(1); }
+      }
+      @keyframes freezeArms {
+        0%, 52% { opacity: 0; transform: scale(0.45, 0.12); }
+        100% { opacity: 1; transform: scale(1, 1); }
+      }
+      @keyframes freezeTier3 {
+        0%, 54% { opacity: 0; transform: scaleY(0.06); }
+        100% { opacity: 1; transform: scaleY(1); }
+      }
+      @keyframes freezeDesk {
+        0%, 62% { opacity: 0; transform: scale(0.14, 0.5); }
+        100% { opacity: 1; transform: scale(1, 1); }
+      }
+      @keyframes freezeTier4 {
+        0%, 68% { opacity: 0; transform: scaleY(0.06); }
+        100% { opacity: 1; transform: scaleY(1); }
+      }
+      @keyframes quillAppear {
+        0%, 86% { opacity: 0; transform: translate(0px, 0px); }
+        100% { opacity: 1; transform: translate(0px, 0px); }
+      }
+      @keyframes quillWriteLoop {
+        0%, 100% { opacity: 1; transform: translate(0px, 0px); }
+        14% { opacity: 1; transform: translate(2.2px, -0.8px); }
+        28% { opacity: 1; transform: translate(0.8px, 0.4px); }
+        44% { opacity: 1; transform: translate(3.2px, -0.6px); }
+        60% { opacity: 1; transform: translate(1.4px, 0.3px); }
+        76% { opacity: 1; transform: translate(2.6px, -0.7px); }
+        90% { opacity: 1; transform: translate(0.5px, 0px); }
+      }
+      @keyframes freezeWaveUp {
+        0% { opacity: 0; transform: translateY(0px) scaleX(0.28); }
+        14% { opacity: 0.92; transform: translateY(-8px) scaleX(0.9); }
+        52% { opacity: 0.9; transform: translateY(-64px) scaleX(1); }
+        86% { opacity: 0.95; transform: translateY(-142px) scaleX(0.6); }
+        100% { opacity: 0; transform: translateY(-154px) scaleX(0.22); }
+      }
+      @keyframes throneAuraIn {
+        0% { opacity: 0; transform: scale(0.75); }
+        100% { opacity: 0.82; transform: scale(1); }
+      }
+      @keyframes throneAuraBreath {
+        0%, 100% { opacity: 0.68; transform: scale(0.98); }
+        50% { opacity: 0.92; transform: scale(1.05); }
+      }
+      @keyframes glintsAppear {
+        0%, 85% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes glintsTwinkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.38; }
+      }
+      @keyframes altA {
+        0%, 49.9% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes altB {
+        0%, 49.9% { opacity: 0; }
+        50%, 100% { opacity: 1; }
+      }
+      @keyframes starBobPx {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-9px); }
+      }
+      @keyframes auraBreath {
+        0%, 100% { opacity: 0.45; transform: scale(0.92); }
+        50% { opacity: 0.92; transform: scale(1.12); }
+      }
+      @keyframes crestShimmer {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 1; }
+      }
+      @keyframes snowDriftA {
+        0% { transform: translate(0px, -18px); opacity: 0; }
+        20% { opacity: 0.85; }
+        82% { opacity: 0.65; }
+        100% { transform: translate(14px, 54px); opacity: 0; }
+      }
+      @keyframes snowDriftB {
+        0% { transform: translate(0px, -16px); opacity: 0; }
+        22% { opacity: 0.78; }
+        80% { opacity: 0.58; }
+        100% { transform: translate(-12px, 50px); opacity: 0; }
+      }
+
+      .ph-stand-wait { animation: showStandWait 0.72s steps(1, end) 0s 1 both; }
+      .ph-sit        { animation: showSit 0.72s steps(1, end) 0s 1 both; }
+      .stand-lift    { animation: standLift 0.72s ease-out 0s 1 both; }
+      .sit-settle    { animation: sitGlideIn 1.3s ease-out 0s 1 both, sitWorkBreath 4.2s ease-in-out 1.3s infinite; }
+
+      .th-frost    { transform-box: view-box; transform-origin: 58px 161px; animation: freezeFrost 0.55s ease-out 0s 1 both; }
+      .th-t1       { transform-box: view-box; transform-origin: 58px 160px; animation: freezeTier1 0.75s ease-out 0s 1 both; }
+      .th-t2       { transform-box: view-box; transform-origin: 58px 129px; animation: freezeTier2 1.05s ease-out 0s 1 both; }
+      .th-arms     { transform-box: view-box; transform-origin: 58px 118px; animation: freezeArms 1.3s ease-out 0s 1 both; }
+      .th-t3       { transform-box: view-box; transform-origin: 58px 113px; animation: freezeTier3 1.65s ease-out 0s 1 both; }
+      .th-desk     { transform-box: view-box; transform-origin: 58px 108px; animation: freezeDesk 1.85s ease-out 0s 1 both; }
+      .th-t4       { transform-box: view-box; transform-origin: 58px 43px;  animation: freezeTier4 2.15s ease-out 0s 1 both; }
+      .th-quill    { animation: quillAppear 2.05s ease-out 0s 1 both, quillWriteLoop 4.4s ease-in-out 2.05s infinite; }
+      .freeze-wave { transform-box: view-box; transform-origin: 58px 159px; animation: freezeWaveUp 2.3s ease-in-out 0s 1 both; }
+      .throne-aura { transform-box: fill-box; transform-origin: center; animation: throneAuraIn 2.1s ease-out 0s 1 both, throneAuraBreath 5s ease-in-out 2.1s infinite; }
+      .ice-glints  { animation: glintsAppear 2.25s ease-out 0s 1 both, glintsTwinkle 3.6s ease-in-out 2.25s infinite; }
+
+      .px-star-bob { animation: starBobPx 2.8s ease-in-out infinite; }
+      .px-sa       { animation: altA 1.4s steps(1, end) infinite; }
+      .px-sb       { animation: altB 1.4s steps(1, end) infinite; }
+      .px-aura     { transform-box: fill-box; transform-origin: center; animation: auraBreath 2.6s ease-in-out infinite; }
+      .crest-glow  { animation: crestShimmer 4.5s ease-in-out infinite; }
+      .snow-da     { animation: snowDriftA 7.5s linear infinite; }
+      .snow-db     { animation: snowDriftB 9s linear infinite; animation-delay: -3.5s; }
+
+      /* Responsive CSS-pixel anchoring for Ctrl +/- zoom and viewport resizing */
+      .anchor      { overflow: visible; }
+      .col-rail    { height: calc(100% - 54px); }
+      .rim-main    { x: 40px; width: calc(100% - 80px); }
+      .rim-sub     { x: 112px; width: calc(100% - 224px); }
+      .hero-rig    { transform-box: view-box; transform-origin: 784px 702px; transform: scale(0.8); }
+
+      @media (max-width: 740px) {
+        .snow-mid-r { opacity: 0; }
+      }
+      @media (max-width: 660px) {
+        .hero-rig { transform: scale(0.68); }
+        .mid-orn  { opacity: 0; }
+      }
+      @media (max-width: 560px) {
+        .snow-mid-c { opacity: 0; }
+        .rim-sub    { x: 56px; width: calc(100% - 112px); }
+      }
+      @media (max-height: 460px) {
+        .hero-rig { transform: scale(0.64); }
+      }
+      @media (max-height: 360px) {
+        .hero-rig { transform: scale(0.54); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ph-stand-wait, .ph-sit, .stand-lift, .sit-settle, .th-frost, .th-t1, .th-t2, .th-arms, .th-t3, .th-t4, .th-desk, .th-quill,
+        .freeze-wave, .throne-aura, .ice-glints,
+        .px-star-bob, .px-sa, .px-sb, .px-aura, .crest-glow, .snow-da, .snow-db {
+          animation: none !important;
+        }
+        .ph-sit, .th-frost, .th-t1, .th-t2, .th-arms, .th-t3, .th-t4, .th-desk, .th-quill, .throne-aura, .ice-glints, .px-sa { opacity: 1 !important; transform: none !important; }
+        .ph-stand-wait, .freeze-wave, .px-sb, .snow-da, .snow-db { opacity: 0 !important; }
+      }
+    </style>
+
+    <radialGradient id="seatAuraPx" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6CB2F5" stop-opacity="0.28"/>
+      <stop offset="52%" stop-color="#B0D8FB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F4F8FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="throneHaloL" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#76BFF8" stop-opacity="0.32"/>
+      <stop offset="48%" stop-color="#BCE2FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F4F8FD" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starGlowPx" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD670" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#8BC4FA" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#8BC4FA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="composerCrestL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5B9AE6" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#4A8CE0" stop-opacity="0.82"/>
+      <stop offset="50%" stop-color="#D9A343" stop-opacity="0.9"/>
+      <stop offset="86%" stop-color="#4A8CE0" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#5B9AE6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="colRailL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5A95DE" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#6DA5E8" stop-opacity="0.32"/>
+      <stop offset="82%" stop-color="#D9A343" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#5A95DE" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="composerHaloL" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#72BCFA" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#C8E4FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F4F8FD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowCapL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="60%" stop-color="#DDF0FF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#8FC4F0" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="icicleL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="42%" stop-color="#8EC8F8" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="#4D89D4" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="freezeBeamL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5BA8F2" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#7FC6FA" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#7FC6FA" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#5BA8F2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle Snezhnaya Alabaster Reading-Column Margin Rails (full-height responsive) -->
+  <g opacity="0.88">
+    <rect class="col-rail" x="15.3" y="30" width="1.4" height="92%" fill="url(#colRailL)"/>
+    <path d="M16 140 l3.5 6 l-3.5 6 l-3.5 -6 Z" fill="#5A95DE" opacity="0.38"/>
+    <svg class="anchor" x="0" y="50%" width="1" height="1" overflow="visible">
+      <path d="M16 -6 l3.5 6 l-3.5 6 l-3.5 -6 Z" fill="#5A95DE" opacity="0.38"/>
+    </svg>
+  </g>
+  <svg class="anchor" x="100%" y="0" width="1" height="100%" overflow="visible">
+    <g opacity="0.88">
+      <rect class="col-rail" x="-16.7" y="30" width="1.4" height="92%" fill="url(#colRailL)"/>
+      <path d="M-16 140 l3.5 6 l-3.5 6 l-3.5 -6 Z" fill="#5A95DE" opacity="0.38"/>
+      <svg class="anchor" x="0" y="50%" width="1" height="1" overflow="visible">
+        <path d="M-16 -6 l3.5 6 l-3.5 6 l-3.5 -6 Z" fill="#5A95DE" opacity="0.38"/>
+      </svg>
+    </g>
+  </svg>
+
+  <!-- ================= WINTER-ENHANCED SNEZHNAYA COMPOSER INPUT BOX FRAME ================= -->
+  <!-- Full-width bottom halo and stretchable horizontal top crest lines -->
+  <svg class="anchor" x="0" y="100%" width="100%" height="1" overflow="visible">
+    <ellipse cx="50%" cy="-64" rx="49%" ry="68" fill="url(#composerHaloL)"/>
+    <rect class="rim-main" x="40" y="-116.9" width="90%" height="1.8" fill="url(#composerCrestL)"/>
+    <rect class="rim-sub" x="112" y="-112.45" width="72%" height="0.9" fill="url(#composerCrestL)" opacity="0.58"/>
+  </svg>
+
+  <!-- Bottom-Left Corner Anchor: snowdrift, frost fern, icicles, snowflake medallion & brackets -->
+  <svg class="anchor" x="0" y="100%" width="1" height="1" overflow="visible">
+    <g transform="translate(0, -820)">
+      <g stroke="#8BC0EC" stroke-width="0.9">
+        <path d="M40 704 C54 694 76 692 98 697 C118 701 138 693 162 696 C182 699 198 702 214 704 Z" fill="url(#snowCapL)"/>
+      </g>
+
+      <g fill="none" stroke="#5A9AE2" stroke-linecap="round" opacity="0.72">
+        <path d="M36 704 C44 694 56 688 72 686 M52 692 L58 683 M61 688 L68 681 M44 698 L40 688" stroke-width="1.3"/>
+        <path d="M36 716 C28 712 22 716 18 724 M28 714 L24 707" stroke-width="1.2"/>
+      </g>
+
+      <g fill="url(#icicleL)" stroke="#68A4E0" stroke-width="0.6">
+        <polygon points="31,705 37,705 34,744"/>
+        <polygon points="26,706 31,706 28.5,730"/>
+        <polygon points="37,706 41,706 39,724"/>
+        <polygon points="30,746 35,746 32.5,772" opacity="0.82"/>
+        <polygon points="44,810 49,810 46.5,819" opacity="0.78"/>
+        <polygon points="56,810 60,810 58,816" opacity="0.68"/>
+      </g>
+
+      <g class="crest-glow" fill="none" stroke-linecap="round">
+        <path d="M36 738 L36 710 Q36 704 42 704 L82 704" stroke="#4D89D4" stroke-width="1.9"/>
+        <path d="M44 704 L52 696 L60 704" stroke="#D9A343" stroke-width="1.4"/>
+        <g transform="translate(36, 703)" stroke="#3D7AC8" stroke-width="1.3">
+          <line x1="0" y1="-11" x2="0" y2="11"/>
+          <line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5"/>
+          <line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5"/>
+          <path d="M-2.5 -7.5 L0 -5 L2.5 -7.5 M-2.5 7.5 L0 5 L2.5 7.5 M-7.5 -2 L-4.5 -2.5 L-5.5 -5.5 M7.5 2 L4.5 2.5 L5.5 5.5 M-7.5 2 L-4.5 2.5 L-5.5 5.5 M7.5 -2 L4.5 -2.5 L5.5 -5.5" stroke-width="1"/>
+          <circle cx="0" cy="0" r="2.2" fill="#FFFFFF" stroke="#3D7AC8" stroke-width="0.8"/>
+        </g>
+        <path d="M24 750 l1.8 4.8 l4.8 1.8 l-4.8 1.8 l-1.8 4.8 l-1.8 -4.8 l-4.8 -1.8 l4.8 -1.8 Z" fill="#5B9AE6" stroke="none" opacity="0.78"/>
+        <path d="M36 780 L36 804 Q36 810 42 810 L80 810" stroke="#5A96DF" stroke-width="1.5" opacity="0.72"/>
+        <path class="mid-orn" d="M238 704 l4 -3.5 l4 3.5 l-4 3.5 Z" fill="#D9A343" stroke="none" opacity="0.9"/>
+      </g>
+
+      <g fill="#FFFFFF" stroke="#7EB4E8" stroke-width="0.6">
+        <g class="snow-da">
+          <circle cx="88" cy="654" r="2.2"/>
+        </g>
+        <g class="snow-db">
+          <circle cx="156" cy="668" r="1.6"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Bottom-Center Anchor: center snowdrifts, gold rim diamond & drifting snowflakes -->
+  <svg class="anchor" x="50%" y="100%" width="1" height="1" overflow="visible">
+    <g transform="translate(-410, -820)">
+      <g class="snow-mid-c" stroke="#8BC0EC" stroke-width="0.9">
+        <path d="M268 704 C284 696 306 695 324 699 C342 702 358 696 376 699 C388 701 398 703 408 704 Z" fill="url(#snowCapL)" opacity="0.9"/>
+      </g>
+      <g class="snow-mid-r" stroke="#8BC0EC" stroke-width="0.9">
+        <path d="M466 704 C484 696 512 695 538 699 C558 702 574 703 590 704 Z" fill="url(#snowCapL)" opacity="0.88"/>
+      </g>
+      <g class="crest-glow mid-orn">
+        <path d="M434 704 l4 -3.5 l4 3.5 l-4 3.5 Z" fill="#D9A343" stroke="none" opacity="0.9"/>
+      </g>
+      <g fill="#FFFFFF" stroke="#7EB4E8" stroke-width="0.6">
+        <g class="snow-da">
+          <circle cx="242" cy="662" r="1.7"/>
+          <circle cx="426" cy="656" r="2.0"/>
+        </g>
+        <g class="snow-db">
+          <circle cx="348" cy="650" r="1.9"/>
+          <circle cx="534" cy="660" r="1.6"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Bottom-Right Corner Anchor: right frame + Pixel Anastasya, Cryo Throne & Star Sprite -->
+  <svg class="anchor" x="100%" y="100%" width="1" height="1" overflow="visible">
+    <g transform="translate(-820, -820)">
+      <g fill="none" stroke="#5A9AE2" stroke-linecap="round" opacity="0.72">
+        <path d="M784 704 C776 694 764 688 748 686 M768 692 L762 683 M759 688 L752 681 M776 698 L780 688" stroke-width="1.3"/>
+        <path d="M784 716 C792 712 798 716 802 724 M792 714 L796 707" stroke-width="1.2"/>
+      </g>
+
+      <g fill="url(#icicleL)" stroke="#68A4E0" stroke-width="0.6">
+        <polygon points="783,705 789,705 786,744"/>
+        <polygon points="789,706 794,706 791.5,730"/>
+        <polygon points="779,706 783,706 781,724"/>
+        <polygon points="785,746 790,746 787.5,772" opacity="0.82"/>
+        <polygon points="771,810 776,810 773.5,819" opacity="0.78"/>
+        <polygon points="760,810 764,810 762,816" opacity="0.68"/>
+      </g>
+
+      <g class="crest-glow" fill="none" stroke-linecap="round">
+        <path d="M784 738 L784 710 Q784 704 778 704 L738 704" stroke="#4D89D4" stroke-width="1.9"/>
+        <path d="M776 704 L768 696 L760 704" stroke="#D9A343" stroke-width="1.4"/>
+        <g transform="translate(784, 703)" stroke="#3D7AC8" stroke-width="1.3">
+          <line x1="0" y1="-11" x2="0" y2="11"/>
+          <line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5"/>
+          <line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5"/>
+          <path d="M-2.5 -7.5 L0 -5 L2.5 -7.5 M-2.5 7.5 L0 5 L2.5 7.5 M-7.5 -2 L-4.5 -2.5 L-5.5 -5.5 M7.5 2 L4.5 2.5 L5.5 5.5 M-7.5 2 L-4.5 2.5 L-5.5 5.5 M7.5 -2 L4.5 -2.5 L5.5 -5.5" stroke-width="1"/>
+          <circle cx="0" cy="0" r="2.2" fill="#FFFFFF" stroke="#3D7AC8" stroke-width="0.8"/>
+        </g>
+        <path d="M796 750 l1.8 4.8 l4.8 1.8 l-4.8 1.8 l-1.8 4.8 l-1.8 -4.8 l-4.8 -1.8 l4.8 -1.8 Z" fill="#5B9AE6" stroke="none" opacity="0.78"/>
+        <path d="M784 780 L784 804 Q784 810 778 810 L740 810" stroke="#5A96DF" stroke-width="1.5" opacity="0.72"/>
+      </g>
+
+      <g fill="#FFFFFF" stroke="#7EB4E8" stroke-width="0.6">
+        <g class="snow-da">
+          <circle cx="776" cy="642" r="2.1"/>
+        </g>
+        <g class="snow-db">
+          <circle cx="792" cy="664" r="1.8"/>
+        </g>
+      </g>
+
+      <!-- ================= FAR-RIGHT PIXEL ANASTASYA, REFERENCE-STYLE CRYO THRONE AND STAR SPRITE ================= -->
+      <g class="hero-rig">
+        <ellipse cx="705" cy="701" rx="96" ry="14" fill="url(#seatAuraPx)"/>
+        <ellipse cx="705" cy="702" rx="40" ry="6" fill="#5A78A0" opacity="0.24"/>
+        <ellipse class="throne-aura" cx="705" cy="604" rx="94" ry="122" fill="url(#throneHaloL)"/>
+        <circle class="px-aura" cx="579" cy="594" r="28" fill="url(#starGlowPx)"/>
+
+        <!-- Unified 116x162 native pixel stage at 157.76x220.32 CSS px, flush at y=702.3 -->
+        <svg class="anchor" x="626" y="482" width="157.76" height="220.32" viewBox="0 0 116 162" overflow="visible" shape-rendering="crispEdges">
+
+    <!-- BACK THRONE LAYERS (freeze progressively upward from floor y=161 -> apex starburst y=2) -->
+    <g class="th-frost">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADPSURBVHhe7dLRCcIwEAbg7ulODuBADuAUIi6gL5G8SDkaScRUU78PfjhCae6OTBMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAm5ZSSvHs09a44y8cr3WLvNzqvntH7b9re92c/eneNHjtQr+ptcfWHfy8+WvOdU3y0l6ll3hPTOyzlKXZh5Rf4xrpJd7TK3FvQ9gdzs/GS3UcdNQszVaqe3kAdjvKyzp2Ao4AAAAASUVORK5CYII="/>
+    </g>
+    <g class="th-t1">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFNSURBVHhe7dfBScRAFIDh7cer523EuzVYhQVsPWIBViFiA3qJvENkfCRrVnAz8/g+eBCYTAL5SSCHAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL26OT5M15h8X/5BPOjHl8+z8/w+bZq8L4+oV/Jb1BxubfI+MXd0LmoOtzZ5n5g7ioceUd4+pun2/unH3J1evyfHatfyvrhWXFPQnaxF/UtQMTsgaDGCFrQU9dKgYnZE0IJy1EuCitkhQYsRtKA26tagYnZM0GIELWgp6lpQMQcgaDERJ0K1k+V1QTsWcea3b0vQOFfQjs1B209sGzWO8+dX0M7lqGtBxRyEoMUIWlAbdSmomIMRtKD2F6YNKuagBC1G0IIiXA4q5sAELSgCzsQsQNCCIqSYDOkLwOIQo098M7kAAAAASUVORK5CYII="/>
+    </g>
+    <g class="th-t2">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGwSURBVHhe7djRSQNBFAVQ+7EHG7ERq7AAC7IAqxCxAf2JjDCyXN5uBgwTdnMOXJB9s2N2bkIgd3cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsBv3D0+nW06ex661B7p1hym1PcjH10m+DlBqe4DXz5MssttSfTLXs7tS2wt+fHn/e1c2+U6dPV+uWc6qPWbMd1XquULbbPZ8uSbnuceM+aEK7Q81c75ck4ede8yY76rQxnfoenZXZpelPr99/6a9S/vfmUvN8hOSybW53yVnhyizu1apWWCmuidzidmhyuyuUWoWmBndp8ro7JBldrNLHUneN7p3Xqtmhy6zaw9WFTt6SJlzs63k+tE981rOssjDlrlUFTtyWFXWZllgJtdv7TUyu8kiU1VsHtbogVbXtlKtz2sjM0UW+kFkuf0Xl+UvL3ltbZYFZnJt7rc1q0pU5IpzxVYHXM2ywEx1TyZnVZH5+lmx9anNg65KyAIzo/tUJSryn7bKrZLlrSXv61HiRMsDnpH8/wAAAAAAAAAAAAAAAAAAV/YDsTTXVRKB65QAAAAASUVORK5CYII="/>
+    </g>
+    <g class="th-t3">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVmSURBVHhe7ZdNzh01EEWzH6aMsxHmrIFVsICsB7EAVoEQG4BJUH2opMqN3ba73e+53OdIV0pe/1XdI0fKp08AAAAAAAAAAAAAAAAAAAAAAAAAAABz+eHzL19L0fsgASbO+euf/+MgNRklmUhNDEI3oiTzpy9/fgSpyajJ/P3vrx9BaiJaMpGaDIRuREvmjz//9hGkJqBXJlKTgNCNaMm0P6tQvY7URWjJ7BGK1EXokdkrFKkLgNCN6JUZhfp9NaFIfRMjMkeFIvXFjMqMgvyf25FnHi/VlvbotRmcERplRql637uE3t3ZaWwgL8Eye8AzMs8KfZXUuzu7hA43c8AzMqNIvdYr9k6pd/Z1mThcLHTWkKNCSzJ1vh6pdwm9u6/LlAacNeRMmTrjO6Te2dUUSgP++se/3wx6dsgRmXZNRfrvipbZEjtTqvfl79aurvQ1hZLQOOjZIWfJrAnVeV8hVbuKMuO8o++dig7psWGvSO0Rar+VRMZvRgH6Pp3ZUhN7Vaj2FPvRmUfeOxUdMsYHPiO1R6YWURKrAvSd8d6ayJizUrUn7aY0c897p6ODxsShR6SOyoxF1KQqOm+PTM+oVO2o1IvO2+roNnRYTWn41sBnhcZCVKy/R2cdEekZEar9lPrQtPq5DR1WY4tbSgvUhr4qM76/JtX/fkamp0dqqZ/Yhfej77bU+rmV0sC6tApVqXHgWTLj+1Wq54pMT0uq9+P3aw9LCW3J9IVLQl1qHHq2zJgodobImJpU7Uf3bwm1vFSqDlzLiNSdhF6VaUkt9C6ZFi89yrzj/aU97LruvaRQo0dqS6gPrkW0lh2JvctFutjZ7y8J9eu6d4/Ql8s0rgp1qVqECtVnRlMTqveNJu5YE6rPeNIK9YV1oViKFnGX0JijmXoT9zsjVHuKWV5orcA4/F1S7xAad6vNX5u7dTpjJy8VavRIRei3aQl9m0yjV6iVqIvFYkqFZBZ6NLd/X3uKXSwt1FIT6uVoITsI1Wc89n3tJ+atQo0eqV6kLuflaCG7CvXvaz+et8s0EPr9/LWZtxCqZeqSvsjuQnUG7SmtUJUal7lD6myhPs+RTJ1Xv7+0UONIqi6gQr0kLSazUH1G9y8JXUamMSpUpfpCOwqt7a89IbQzCD2JS9VBdYknC63J9P2XkWmMntJSSdmFlmbVvUtClzudxpHQuIynVNQOQvV+/bb2srXQWM4sqTOFHsn0vfUZ/bb2sqxQY0SqLv4EodrH0jKNllDLU4VqD56thVqyCq3NuL1QK6NWqF3PLFTvt/i+2oNnaaFGSypCE8k0WkK9EF3cC9tRqO7v2UpoqVRfcqbUWULj7CrTd9Vnjk6n77q8UKMl9UioJZvQ2mxHQtPINM4K9eIyCtX7LY8R6sVoAV7cTkJ1b8+WQkvF2rUdhB6dTksqoUZL6pOFppNpIPRhQr0cLcKSTajea6nJTCvUcKm6UCynVK5dmyV1htA4r8oszXN0Oi0pZRqtU/pEoWlPp4HQ73feWqiXpIXY79mF6p6e1EKNltTaKc0iVO/d9nQ6CEXoRxC6KC2hXpQWY7/PkHpV6JHM0hw1mZYthBotqaVTar9nE7r96XTOCLWsLlTvRShC8+JSddEnCd1GpnHmlGYS2pKJUISuzRmhlhlSVaher6VXpuVxQo0jqbsK3VamcSS0JimLUN0DoRVJCF2co/++lCTNEHo2s4RuK9NonVItKrPQ7U+n0RKqojII1fkReiDU8g6pvTLjvZpHCDVaUrWwjEIfI9NA6GYgdENs0SdE9wYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAq/wGSmUDLkAwNywAAAABJRU5ErkJggg=="/>
+    </g>
+    <g class="th-t4">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAI0SURBVHhe7drtbdRAEIDh9EMPNJJGqIICKIgCqAIhGoA/oAmaaDT463I5e209j2Tp4tytrX1vLcfK0xOczYePn/7E1vdzQhEyiXoBgl5IBPzx67Xny2tRT0zQC4lwz1++/xc09ol6Mhnz689/EWvQ2CfqyQh6ITXmXFBRT2Qq6Odvv182QQeUcfr+1INmyAy7NejacXhnc5Ndg9aYPepS0LmxebC+itZirkXt43GQDBFx8nUNWG+KatT+mT4uB4ggGaWvxBpzKmqNm+P08dlBTn5dXUsrs+sx61bH7sflAaYi3hIzLUWtcfvxeYAtK3TNXEwr9GBTYWuwru6fCtnH5yAZJENNXX77ZTYIObAaqEftMesXoI/DAOJBQf15LmrGrO/tn+VgU0EiWjwJqlHjdX86lKbG4ABLISJchsywUzHT0ljsYC1ABq03RUtBw9qYPMjWic8bn7xh6r+fsnXsy9o6Ue/l1gnPO9q+f8mtx7jXref3MHlZ2+uE9pzovY619xzOyhOZ+3OAdTFn9U780DkU9H7DBK0xQ30m2t/LtIyZjyEPjSro/YYJWmP2oKJuU2P2oIdHtULfZpgVGgS931BBQ40q5ttk1MNjBkHvN1TQkFEPP5ETG24O40TCMCd0IsPNXf12uezeps7ZcCt07j8BWDbs3A13Qidi7gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuIi/QKgZ84xxhNcAAAAASUVORK5CYII="/>
+    </g>
+
+    <!-- CHARACTER STAGE (Working Mode: rises briefly as throne freezes, then stays seated at hovering desk writing!) -->
+    <g class="ph-stand-wait">
+      <g class="stand-lift">
+        <image x="12" y="46" width="86" height="116" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAAB0CAYAAAAfMsXKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABF2SURBVHhe7Z2xiy1JFYf3D/E/EDQVAyNREAwUhJcJRoKggskaaGAoYiSCgSIiqMkGC4LIRouogYjRA3FheWygIC7DqiCLMPLV6+/6e79XfefOzL0z987cA4furq6uPuerU6eq+/a898orZznLWe5JvvbNn1922VluKUD9xz/fv3zy+W+f4e5Tvvy9P14iT1598wx2nyLYX/zl8hy1+xKilDTw9OLy8uu//vflRz/34zPYfQgggUq0AvbT3/nb5XkiW5FdhzP1iFZSAXCJXpT9j3/iSzu18agEOLtE3fd/+vuRU4H7rZ+8tYF61SS2a8c9OBHWDMCIyij/1W/f3sD95Z/ee+HcrHMoe7R5GDjkTGABgmGtUmY5gNAPfOwHoz5gLaMNJOGyP5Zlkw57FAJA8qZwAeFDAFuO3/r7+5dPn12Mfesxcbnk4nw+OLDvJPfoItaoxHFmeHTkzCX62KJGJnnVicpVgasEttQTKCkk6/S9H6QIlHwJDMGNyejZxQtQjVogEaEJMvcBSB0mOPOw5x5FKhAoOhb6y/AGgoAFSZlLK8B99/V3RtRSh/Mcs08druUcKcH26KgHHa3CGsP02cVQn56MSrY53N0HmudQU4dD3XLrmIONbkG3TQ9CcNDoAy6RpsPO5GMSevXNTZ4VEpFN3VaBM/SzfKSBpR2XarOlnB2dZScnrjddOvnEhBi9whhAllm+FRCARGlT6BzniBidtqQB701nMQIyzTTskxPzKlEGOEDmMGXf2TuhComtk5ITXtaxXMCeM1KBbD6mzP2286REqDgqQPOoj6U4ujbsBZaQE6rHXss24aK0Pe6x5OV+mjtJAazOEy1ELWVGrrkygSXUhj0D23CNcNq3rmvfk49UBGdycnFosv3QF/4w4ArepVdCS6gz8Kl53rYssy1XENyzbT0pMQ1sJq0FKs65HDKyEgTHDXUNbJfndRnB3nekn1NOA/kggHPkPSMVqKigM2JdKaA5nGlnG+CG6T462rx4rsA1p7fNJyFORoJYi9aZCMPzLq8SMsI+kBwR2ZGOFOsq2nWyYDNigStYf04BrBGaYj5UhEnEI0ZxQvOBwyi3ju1Z3+udyE4ObkLNhwOcysdQoaGKk10K9QRrHYRl0xgN8fLGugnTKPY89vVL8pMQweKsTpLfeEGNmuc6XwrN6PM8bWW+zWgEKpBSqGsqMLJtk2OAnuTKIMGOiFoW6D5dmQYSrMedI+2cBJvanePIyA5KW1DOnVy0Ik4QCckocQjOAOFwwkWB+u7v3tg8TeU5IWUbeY3tdZva03YfvSRYnaLMSOlHzoSY0cXxf95++hLYjtI1sF5jp2XdBwFWoG6NngaUESac/77716FC74hNqLZHO3TIn3/2o039BwfWfDcDm2pdobZyjjod7QnTTkTz2gcZsTOwDVUwAslIVc2ZAjZC8z5OXIppxOtyhJwM2K9+5ouXV6lgc9jmUBUqQAQqHIc2+14j4IxKOyGvNeLzvkykn/rIZ4diW/tzNIJxOEPUsJ0JdQTrME6wgEiorZ4zSlEhAr3rC5lztJ+dgR0IdY4aLELv64wOqQnXyJmB/eFXvjHqfPiDn3xBKW9oM6VeXodNDdZUMOx67Y1Rp305OsFIxOgDMMbrRKYCwbKdwWy149a0oabOwGLb0UergsHCxVmj1wheA4vjXAcE0glPZ/7oSI4kJzrsZ+o7gKxP27SXOTZTwUlEquKKYMB97TmIhLs2ebHFeSII4Scbf6fiPQP7DbPB+p7V+ghRDNi8j2Db9qMVl1ROLDgEYF98IDl56ajvALjWDhgvaZaX03710jBnYL3G+oJ1KWannhRYf78SrFHoK0JTgVBV85/LpZz9bc/Vxja1Pd5H2I5QBct5yk4WbA5vosfoRTmXUUsdzrtvfr6pZicgwrSDTgpsR6tgVdMEOdRzGWE4q+66tLpKHSHaYGeeDFih5qybYHEEeIDNySvhem7bA8J1lbYSrNHq/lHDzZfaGRl5TI5F2OYHGuY8O4HytSeoVie5Lk8l7TiZmmddeh0lWAxSBdOghOXkQZ71JbdgOWcnWB8YpILbRC7XCtWVgKNC0AbAUcBtmAkwI7XTwPgpZvlNPyOWbXeGEZWAd4VMBHOdL3zUbtu0pL33Crej0/2EraGZBnAGmEJVM2qpl3AF7irCt1prgDmfQL0+wWaZo8v73htcbmqOEmRqQkkVmnlWqDrItaaHhMs+ZeTvXCn4QkfgqUZjfpCsaneC9R7cj/Pa274fTHCOG4/n8OXpSeE4h3+qTuBAOtkqXDsgO8UfHzP6Acx1wlR7NOQ9aK/LjFI1J7dmsHexRxuoUIXQYBNqgrVzVCPSqPMa26EO5/vrbYfyLGLVBJntdRnXIXbQweFihMOlRaj2coJdg8o1RjfXeN5fF8ifbHHK9owkrneb7VPmsotO8j65b13tpf3sPO+jHBSuUGdghaqmkek4y6s8NvqojwiKaMtJyQ7QYcttR5Ae57W0pT0NVxsz387AIthpebO5lXhjDVMSqlFn1K4BtQ0jlWtbiFTbsS5qOW0I71+/eXJ5+d7rY8ux511qYZNfIAo3VyHew8DRF+qmUMe6zefG0mC9QUaqPa6BaANNqOqaUE+HnVjMpdw/l1dAzUjlvKuGjFrb1Q4DIf1LuOZb5CBRmz2qw9xEMDlTGyEaOQNs5OwC13sKIEcDigDTXOh5o84oR/LabJvjnOwotz7ntcXrms+NRSPaISUNsl6C5jhTAu3RGbPI1SkkO9R3EBlFiBDpaHO2Qz87I48bqmDTR9OEnSL4vYJF0giHVQ4ZAWhAQvW4wVKX36A4xhEBCloQHFMX1WHrG4XkTYQtZZ5DaVPw47ezBa72aF/6kddn+d7BIhqjcw02ez7BJlQVZ1G/kUWdMIwyxPzqy3HLlPHzS/wtrn9KqmCjDxZsfeJrewSb9uufdQ4CVTGCUCNXYwSfUFF/1PNb2ITJH3dsPjxewKC0aR73WspwND8s5pjfwIAlVLYNNu/Zj9IJFnEOMHgoPyhUxGEsWG/u8OpotacFgOogf3vAnwOhRnCex3k7zPty7CtH1EimfdOAX3WbbmjXn85zdKSN7guWYwPo4FCRjFgU400HM7C+IvQfZsApHCRS2Y4/91zawiFAcQ37tEkOpo5RL1w7V3hcYydQ33oOf/8ugftz7B9zJFjvQXvp452ARXRQ47m5kTkDS7m5TbA4oeC8kUY9Ipky6gtWuDidyznhcp3/ngHHnDdSOWdKcGv6Ea42e3znUJWOXI1qsKnCcrZ1+JvHhOufJxm1RnICNb8jXmekcUydseJYwDoJeT+hZcSmD/cKNg3I3p6BzY4QKJq5EAEE8O0E94HqX4kLWOFeRrLteB+Bj7YXmwFu56TNdkzammAPArkbTbBCzfIESxnwEihqPdV8DAzBGrG0M/Lqxf8fCvyL8ZysHBFAto1Rpx42eNTVDsE2RPO4gJvBXsSGVQwxlwkv6zbYLDMKcdjoEizlRpv1vG5E1AIW4f7mVco59vMjOzKjUJtRwHId5W1/+pHa5/cmGtfaN9XYBMuwY99IEipiTjSCMl1wDVsFUIJFqCtwVyeuhRny3M+hL1i2TmKmlfbhzqV7cWZQghWiM7tr1hSdzKG/ibYFkpApy4nLOl7rw0V2lm1yTEcodiDtzgLkKEU4M6iUETkKDjlRCcGnqbH+XMAa9YqdJ3zzIdfRvh1Gm6YV6udoMVpzdLUvRyEZyU4iCRVgCdWozggn1zqRse7lWo4BlGJuFahqp1jHP4TWhrw/gp2Uty/3LgkT440K156z4e9Q9bN1o0XHBSsQF/kK19L2C1AXyFxvJ3DMtQ2X6xHvzTETWvt2L+JwdxZ2lZBQnax6whOqbRitTjAJ1ryZncIxsBqqW9rRFkeKYFHund+FIf5O1n7eieCQqlMZmTOo+TOKyk8nOfxwyGsA60sTn5ISLHVmaYB7577X2FHcL9MSYP1JJyHfKVxh4uhw9uL5bG70se9EZeT6i6vRkF8DtvFG/hje8c+U5kSjYMeY4WPS2tg1AYvQVoLVPm1i63e4fkSX9u1dZkAxuqEiGJspIX/K9oc9j9PwhCowZ3UcTsEW7yHEBuqWtjJqHUENV8CA9cM77D3YnyZh1DB0iU73VScABCMdsijGOuTzqz/aSKiZAjoKGypiCkIySjsNUJ6TGGWzqFUTsPt2zItUbikD1OKkUBOsZQh1MSDXgH7RoqGW9RDLaHVEOBpMIwnVezrUE6jXZsRm1FIuXO6H3TkfUBcbc+KjzfbtxpK9vAbV8y6uuw3Enu9yxUdOJyzBClVVAOKIQOm0hKYitGGUYiNCW9xDsERtghWuKlztulX0GgVGRg79hIrcphcBzr10KO+BU6YBwXIvPycSOPvkwrTZSFYBa1oSOPDtpIzahKr6dswRcSO4XMTFQk3ARqxyG6g41asAOw1nkMyv3Nu0kks24fpHcag5XfVeqO2aDhxxaAOdwl3svBZcoQqWHsohn8Cv1XAJDuGIUDOveiwAo0yo+RlRasNssK5h7SxgCVe77JiGKlhEW3eG20NJsNmYDu/U4IrgiMueBKsarYL1fn4aD8ScybUzwSZwrhOscBE6iHslWGUNMPdLHjtxsLFUxR5SdmqwJId+ThjmLVTDFZwHHBOc0LpOdoTpQKgI15BfE6xRz7Xm2rYXSRauy5WdR25X6NC/abT6bwMAM/95/U1eXWZxDJ9Fq2nDz5CQnv1NWQaD7RiRQu2ovQpsioDlwBa41+WxWW4l1Os05FsqF+KCdd8PN4xWnCSKjEzu1UO44Q/7Vh5frZdtYJP7nOcaOhg7doWb6RG5DpMhGmm+RXZtoIe8IBuqYBliQnX45/DtSGvR2XQcmUWsL3Zsixzs4/GucJGM3F25DMmw3xUshnWUCrCP1fF0V4+uDSPBdo5NwT5sdYh31LdyDh+vG7WIk+2NIvY6k5Zv+WcAZ2WoM20O/atAoBmVKYJF1qD68cbYX9KVOR6brlqbew9UsGtPnasiXI3u84pRag5NeESDP43gQEeri3whZB5spQ6d4aNvi9GkUH8s/hPm8jHIS3CXf7XDB4X2MSWjdhuXVRHstnDHKP93DT96E2hCHWAX441WBLhXRZZQqesENlYrsTroFJERm51ljl0Di3Lcfqa4YtrG5Uqxd9YaSLAYlYv/hJpKHWQGNKEKwUdOh2wqkFHO55zgNattFmDzLDp+Gd6SEgS7xmRnoYG1RoCDMZlf0YaaETHLfy85vgxhI2oNKPvUsdwIzvYTYoPNc2njNrDm2TUme5EZ2G1Q2W+nR4S0s/FfRs3AqkJN0CjXbNoogH0vbUk70bWUgL0HhapggFAxtKHiqMfptFAbrMc6zHFCMyXgXJarlDfUbJMtqavBYn/Cpax9Re4EqjJgFdSMVhw2Bei0UDtyyXdscSCjNSEyWdFOg+VYW1Lt9G0Rm1HLdls6uFNJsBjWKQBwOK0Cbi1azeuzNCC8XCWorjIyYnMyXQM79pkglxGm7fcOF2eMzOz1BNtGck07amQJ1SezBEs5j7yCbeBCzZGQKSc7N20wYtOHtXRwZ4KBDXSXYWXkZpQm1I5Wwc0i2fMJNcFSxvm2ITsiRxrbWf07FYdRA70KLCKsBmsUzmZ782vn3Qa7DWiLEZ0j7WgilgmqoV4FVhFYRqsvU9jP77wSvNs8dx2gipG7a0DcmWTUbsutVwn5EzD5sgW4gLUOwJiQMqrz/E3FALmJ3QcTwXa0Xnc4ARYH+0VLg903VCTz7NGARbLHb2Mg7fgKsMHm3xPsG6zBcRObDy77GE60AbCE6xc1Ha37BGvE3tTug4twr5sGFK5nAgNag2XrxIaw3RdYJ78uPypxlu/yXcWoRcm3nQpS9gX20Yg/nye4GdhtH96dZUeZgT1H7B7ED4JZxyK9xj3LLQS4vrVikjuD3aP4UfPRz+JnOcvRy/8AtCALeq3j5FIAAAAASUVORK5CYII="/>
+      </g>
+    </g>
+
+    <!-- Phase 3b (56.5%-96%): SEATED AT HOVERING CRYO ICE DESK (original graceful lower legs below desk, writing with quill!) -->
+    <g class="ph-sit">
+      <g class="sit-settle">
+        <image x="12" y="31" width="86" height="116" style="image-rendering: pixelated;" href="data:image/png;base64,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"/>
+      </g>
+    </g>
+
+    <!-- FOREGROUND SWEPT CURLED ICE-WAVE ARMRESTS -->
+    <g class="th-arms">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIjSURBVHhe7dbhbRQxEAbQ9EMPNJJGqIICKIgCqAIhGoA/ICONNBnsOw7Cru19T7KiZHPnmfl2fff0BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABzpzdt3P+rfeF2Hzbht1LSfh216ITHXmHG9/qpio+y/b3ohp8z3lE0v4LS59jZuDtl8U6fP9PQCNjLFLEdFNO3aocUsKuY0cvgMbxXz5dsJBS2kzabNaOSU2d0LVKh9EeZ0gTajUD9+fRnqaQVOJOYQc2kz6jl9VjXUVmhecSdeNdjou4kg88qmmE8r4vnD599WDTUHW99jVznIGmadV1vTzOaRUK9wDNfjdakww6Oh7vq01qdyyTCbVlQt+P2n779WbigHu1uoNczad8yj3vDTzqAVVguOJm4Fu/oRXI/Y2meeQZ3N9H2Pjt5RsKs/rbeeylGQsZbp9yqhXiLMMAo1B9sLdaVGR8fsrSCXC7N+ntRVQ83BrhpoDTKHWfvPN+70vY7u2N6TmJuvT+v0jaZv9b0w2/rTOUzb6627tRfcKNRpG+yIUGsfj85hyp5rc3GkxKpHbfvfevTG6+p7z6rVWutvPeU55M/NvPIcpuw5ioyCe9fzF4Pc7C6B9nqLMHuvzTOr16dwr7Aaal33Xj+jf+3p3vXpxZ0Zg8i/1/9dxY49/ZUdG96xJwAAAAAAAAAAAAAAAAAAAAAAYA8/AVKykfymTSP5AAAAAElFTkSuQmCC"/>
+    </g>
+
+    <!-- HOVERING CRYO ICE DESK + IMPERIAL DOCUMENT STACKS + OPEN PARCHMENT (freezes across her lap!) -->
+    <g class="th-desk">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALHSURBVHhe7dixitRQGAXgfR9bCyvBV7C138oHsLSz8wEsrG3FV1h8ADtBrEXEQrDQZuVniYTD7szcyU3uzPJ9cFiZnSQ3/5lkJ15cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGzj0ZPL6x7J/TJAFfH7188uUeoJUOg9krfMXsnjsJEa/iSvtmOj0IFq+C9fvesahQ6UhebVdkwUOlAW+vXzl8VR6EBZaF5tx0ShA2WhPaLQAfIxY43kMVlRDbz348o8Ct1YDfzp87erRaEby0LzClsahW4sC81Hj6VR6May0LzClkahG8tCe0ehG8tHjLWSx2VFNXCPLvdIDTz/l6dnhheat4tjk/s9VbXWeQF5hS3N8FnUApbegoafRIMsNB89lmb4LGoB+W2tNcNPokEWmh/OpRk+iyw0F3hIhp9Egyy0d4bPIgs9JsNP4gC1xi2Tx19dLqBH8hinpNa39LvCoRkyi94nOOQkGtT68s6yVobMog6a9/8lueskPry/uh6V+Tqy0PxA9sxds+jqweMX1/Nkobmo1tT+8hg11HzfFqnj5lqy0Hzc6JnbZpF9HK12Nvf9z02y0FxUa2p/td/JvjKnD1Hrz32p407nOF9PFprb9cw0i8yiYmvj3OHHHzcnVz+z0KWp/dV+K3eVOb235d+5j12p405ryGSha2aaxTTr7KG52H1lTifYO7vKXDu7ylzrfHdlPuvFpd5WaB7gkLRuk19Ktkyu5ba0nk/PbbKP5kI5bc2Fvv709yyTn+R9ye3PJU2Fltrg2ZtvZ5uHl1f5of6vfpfvP6c0lzlXG9cAzjX5tyh/f05ZVGSqncm4ZB+rq/t6XQH5+kg1iPo7Oan1DRnODrWmml2+Plzd2/O1UzCVetQXiY2c6uxOUpW4+IsEAAAAAAAAAAAAAAAAAAAAAAAAAABwgv4BWgldxIevAowAAAAASUVORK5CYII="/>
+    </g>
+
+    <!-- ANIMATED CRYO-FEATHERED QUILL PEN (gently writing on the imperial scroll!) -->
+    <g class="th-quill">
+      <image x="0" y="0" width="116" height="162" style="image-rendering: pixelated;" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACiCAYAAACQ/ekVAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC8SURBVHhe7dfBCcMwDEDRjNVrM0wG6KFDZLIcApmm5xYRBMYTVOI90EU+fozxsgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/J/Hc/vGzHsKipBJ1OLGmPtxj6jFZdQMur5OUasTtaEImDEFbWKMKmgT+YWJsPMZxcW7Ou8ozk1tKN7UeUdxn+stajeiNuQ7AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADN/ADgxXIvfx2xvAAAAABJRU5ErkJggg=="/>
+    </g>
+
+    <!-- RISING FREEZING-FRONT CRYSTAL WAVE (sweeps from floor point y=158 up to starburst needle apex y=12!) -->
+    <g class="freeze-wave">
+      <rect x="6" y="157" width="104" height="3" fill="url(#freezeBeamL)"/>
+      <path fill="#FFFFFF" d="M16 155h2v2h-2zM36 153h2v2h-2zM57 152h2v2h-2zM78 153h2v2h-2zM98 155h2v2h-2z"/>
+      <path fill="#5BA8F2" d="M24 158h3v1h-3zM48 156h3v1h-3zM66 156h3v1h-3zM88 158h3v1h-3z"/>
+    </g>
+
+    <!-- TWINKLING FROST MOTES AROUND THE COMPLETED CRYO DIAMOND THRONE -->
+    <g class="ice-glints">
+      <path fill="#FFFFFF" d="M17 24h1v1h-1zM98 24h1v1h-1zM44 10h1v1h-1zM71 10h1v1h-1zM57 0h2v1h-2z"/>
+      <path fill="#5BA8F2" d="M17 23h1v1h-1zM17 25h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM98 23h1v1h-1zM98 25h1v1h-1zM97 24h1v1h-1zM99 24h1v1h-1z"/>
+    </g>
+        </svg>
+
+  <!-- Floating Pixel Star Sprite Pet bobbing neatly beside her to her upper-left -->
+  <g class="px-star-bob">
+    <g transform="translate(564, 578) scale(2.1)" shape-rendering="crispEdges">
+      <g class="px-sa">
+        <path fill="#2F2B47" d="M6 0h2v1h-2zM5 1h1v1h-1zM8 1h1v1h-1zM4 2h1v2h-1zM9 2h1v2h-1zM3 4h1v1h-1zM10 4h1v2h-1zM1 5h2v1h-2zM11 5h2v1h-2zM0 6h1v3h-1zM13 6h1v3h-1zM4 7h1v1h-1zM9 7h1v1h-1zM1 9h1v1h-1zM12 9h1v1h-1zM2 10h2v1h-2zM10 10h2v1h-2zM4 11h1v2h-1zM10 11h1v1h-1zM9 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM6 14h2v1h-2z"/>
+        <path fill="#C98A2E" d="M6 1h2v1h-2zM5 2h1v2h-1zM8 2h1v2h-1zM4 4h1v1h-1zM9 4h1v2h-1zM3 5h1v1h-1zM1 6h2v1h-2zM10 6h3v1h-3zM1 7h1v2h-1zM12 7h1v2h-1zM2 9h2v1h-2zM10 9h2v1h-2zM4 10h1v1h-1zM5 11h1v2h-1zM9 11h1v1h-1zM8 12h1v1h-1zM6 13h2v1h-2z"/>
+        <path fill="#F4C458" d="M6 2h1v11h-1zM5 4h1v7h-1zM7 4h1v9h-1zM4 5h1v2h-1zM8 5h1v7h-1zM3 6h1v2h-1zM9 6h1v1h-1zM2 7h1v2h-1zM10 7h2v1h-2zM4 8h1v2h-1zM9 8h1v3h-1z"/>
+        <path fill="#FFF2B2" d="M7 2h1v1h-1zM8 4h1v1h-1z"/>
+        <path fill="#FFFFFF" d="M7 3h1v1h-1z"/>
+        <path fill="#FFAEBC" d="M3 8h1v1h-1zM10 8h2v1h-2z"/>
+      </g>
+      <g class="px-sb">
+        <path fill="#2F2B47" d="M6 0h2v1h-2zM5 1h1v1h-1zM8 1h1v1h-1zM4 2h1v2h-1zM9 2h1v2h-1zM3 4h1v1h-1zM10 4h1v2h-1zM1 5h2v1h-2zM11 5h2v1h-2zM0 6h1v3h-1zM13 6h1v3h-1zM4 7h1v1h-1zM9 7h1v1h-1zM1 9h1v1h-1zM12 9h1v1h-1zM2 10h2v1h-2zM10 10h2v1h-2zM4 11h1v2h-1zM10 11h1v1h-1zM9 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM6 14h2v1h-2z"/>
+        <path fill="#FFFFFF" d="M6 1h2v2h-2zM7 3h1v1h-1zM7 12h1v2h-1zM6 13h1v1h-1z"/>
+        <path fill="#C98A2E" d="M5 2h1v2h-1zM8 2h1v2h-1zM4 4h1v1h-1zM9 4h1v2h-1zM3 5h1v1h-1zM1 6h2v1h-2zM10 6h3v1h-3zM1 7h1v2h-1zM12 7h1v2h-1zM2 9h2v1h-2zM10 9h2v1h-2zM4 10h1v1h-1zM5 11h1v2h-1zM9 11h1v1h-1zM8 12h1v1h-1z"/>
+        <path fill="#F4C458" d="M6 3h1v10h-1zM5 4h1v7h-1zM7 4h1v8h-1zM4 5h1v2h-1zM8 5h1v7h-1zM3 6h1v2h-1zM9 6h1v1h-1zM2 7h1v2h-1zM10 7h2v1h-2zM4 8h1v2h-1zM9 8h1v3h-1z"/>
+        <path fill="#FFF2B2" d="M8 4h1v1h-1z"/>
+        <path fill="#FFAEBC" d="M3 8h1v1h-1zM10 8h2v1h-2z"/>
+      </g>
+    </g>
+  </g>
+      </g>
+    </g>
+  </svg>
+</svg>

@@ -1,0 +1,438 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <style>
+      @keyframes snowFallA {
+        0% { transform: translate(0px, -30px); opacity: 0; }
+        12% { opacity: 0.8; }
+        85% { opacity: 0.65; }
+        100% { transform: translate(28px, 680px); opacity: 0; }
+      }
+      @keyframes snowFallB {
+        0% { transform: translate(0px, -40px); opacity: 0; }
+        15% { opacity: 0.65; }
+        85% { opacity: 0.5; }
+        100% { transform: translate(-22px, 680px); opacity: 0; }
+      }
+      @keyframes lanternSwayH {
+        0%, 100% { transform: rotate(-1.8deg); }
+        50% { transform: rotate(2deg); }
+      }
+      @keyframes lanternBreathH {
+        0%, 100% { opacity: 0.78; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.06); }
+      }
+      @keyframes starTwinkleH {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.96; }
+      }
+
+      /* Chibi Anastasya Hero Loop on Home View */
+      @keyframes headLoopH {
+        0%   { transform: translate(0px, 0px) rotate(-5.5deg); }
+        11%  { transform: translate(0px, -3.5px) rotate(5.5deg); }
+        22%  { transform: translate(0px, 0px) rotate(-5deg); }
+        33%  { transform: translate(0px, -3.5px) rotate(5deg); }
+        44%  { transform: translate(0px, -1px) rotate(-3deg); }
+        52%  { transform: translate(0px, 2px) rotate(1.2deg); }
+        62%  { transform: translate(0px, 3.5px) rotate(2deg); }
+        72%  { transform: translate(0px, 1.8px) rotate(0.8deg); }
+        82%  { transform: translate(0px, 3.5px) rotate(2deg); }
+        92%  { transform: translate(0px, 1.5px) rotate(0.4deg); }
+        100% { transform: translate(0px, 0px) rotate(-5.5deg); }
+      }
+      @keyframes hairFlowH {
+        0%   { transform: rotate(-2.5deg); }
+        22%  { transform: rotate(2.4deg); }
+        44%  { transform: rotate(-1.8deg); }
+        72%  { transform: rotate(1.2deg); }
+        100% { transform: rotate(-2.5deg); }
+      }
+      @keyframes eyesMusicH {
+        0%, 45% { opacity: 1; }
+        50%, 95% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes eyesFocusH {
+        0%, 45% { opacity: 0; }
+        50%, 95% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes handLH {
+        0%, 46%, 96%, 100% { transform: translate(0px, -2.5px) rotate(-4deg); }
+        52% { transform: translate(2px, 1px) rotate(4deg); }
+        56%, 64%, 72%, 80%, 88% { transform: translate(3px, 5px) rotate(8deg); }
+        60%, 68%, 76%, 84%, 92% { transform: translate(2px, -1px) rotate(-2deg); }
+      }
+      @keyframes handRH {
+        0%, 46%, 96%, 100% { transform: translate(0px, -2.5px) rotate(4deg); }
+        52% { transform: translate(-2px, 1px) rotate(-4deg); }
+        56%, 64%, 72%, 80%, 88% { transform: translate(-2px, -1px) rotate(2deg); }
+        60%, 68%, 76%, 84%, 92% { transform: translate(-3px, 5px) rotate(-8deg); }
+      }
+      @keyframes noteFL {
+        0%   { transform: translate(0px, 6px) scale(0.75); opacity: 0; }
+        10%  { opacity: 0.94; }
+        34%  { transform: translate(-18px, -24px) scale(1.04) rotate(-10deg); opacity: 0.86; }
+        46%  { transform: translate(-24px, -34px) scale(0.9); opacity: 0; }
+        100% { opacity: 0; }
+      }
+      @keyframes noteFR {
+        0%, 8% { transform: translate(0px, 6px) scale(0.75); opacity: 0; }
+        18%  { opacity: 0.92; }
+        38%  { transform: translate(16px, -26px) scale(1.04) rotate(10deg); opacity: 0.84; }
+        48%  { transform: translate(22px, -36px) scale(0.9); opacity: 0; }
+        100% { opacity: 0; }
+      }
+      @keyframes starBobH {
+        0%, 100% { transform: translateY(0px) rotate(-4deg); }
+        50% { transform: translateY(-12px) rotate(5deg); }
+      }
+      @keyframes starAuraH {
+        0%, 100% { opacity: 0.5; transform: scale(0.92); }
+        50% { opacity: 0.95; transform: scale(1.14); }
+      }
+
+      .snow-1 { animation: snowFallA 17s linear infinite; }
+      .snow-2 { animation: snowFallB 22s linear infinite; }
+      .snow-3 { animation: snowFallA 20s linear infinite; animation-delay: -8s; }
+      .lantern-s { transform-origin: 186px 104px; animation: lanternSwayH 7s ease-in-out infinite; }
+      .lantern-g { transform-origin: 186px 258px; animation: lanternBreathH 4.6s ease-in-out infinite; }
+      .tw-1 { animation: starTwinkleH 4s ease-in-out infinite; }
+      .tw-2 { animation: starTwinkleH 5.6s ease-in-out infinite; animation-delay: -2s; }
+
+      .h-hair { transform-origin: 790px 178px; animation: hairFlowH 10s ease-in-out infinite; }
+      .h-head { transform-origin: 790px 186px; animation: headLoopH 10s ease-in-out infinite; }
+      .h-em   { animation: eyesMusicH 10s ease-in-out infinite; }
+      .h-ef   { animation: eyesFocusH 10s ease-in-out infinite; }
+      .h-hl   { transform-origin: 768px 214px; animation: handLH 10s ease-in-out infinite; }
+      .h-hr   { transform-origin: 812px 214px; animation: handRH 10s ease-in-out infinite; }
+      .h-nl   { transform-origin: 734px 156px; animation: noteFL 10s ease-in-out infinite; }
+      .h-nr   { transform-origin: 844px 152px; animation: noteFR 10s ease-in-out infinite; }
+      .h-star { transform-origin: 902px 168px; animation: starBobH 3.4s ease-in-out infinite; }
+      .h-aura { transform-box: fill-box; transform-origin: center; animation: starAuraH 2.6s ease-in-out infinite; }
+
+            @keyframes pokePopIn { 0% { opacity: 0; transform: translateY(10px) scale(0.16); } 42% { opacity: 1; transform: translateY(-7px) scale(1.18, 0.84); } 72% { opacity: 1; transform: translateY(1px) scale(0.93, 1.07); } 100% { opacity: 1; transform: translateY(0px) scale(1, 1); } }
+      @keyframes pokeWobbleLoop { 0%, 100% { transform: rotate(0deg) translateY(0px) scale(1, 1); } 14% { transform: rotate(-12.5deg) translateY(-1px) scale(1.03, 0.97); } 30% { transform: rotate(12.5deg) translateY(-1px) scale(1.03, 0.97); } 45% { transform: rotate(-9.5deg) translateY(-1px) scale(1.02, 0.98); } 60% { transform: rotate(9.5deg) translateY(-1px) scale(1.02, 0.98); } 72% { transform: rotate(0deg) translateY(-5px) scale(0.96, 1.05); } 82% { transform: rotate(0deg) translateY(0px) scale(1.04, 0.96); } 90% { transform: rotate(0deg) translateY(0px) scale(1, 1); } }
+      @keyframes pokeBiuBurst { 0% { opacity: 0; transform: scale(0.25) rotate(0deg); } 28% { opacity: 1; transform: scale(1.08) rotate(18deg); } 100% { opacity: 0; transform: scale(1.7) rotate(38deg); } }
+      @keyframes pokeShadow { 0%, 100% { transform: scale(1.04); opacity: 0.46; } 14%, 30%, 45%, 60% { transform: scale(1.08); opacity: 0.42; } 72% { transform: scale(0.84); opacity: 0.28; } }
+      @keyframes floatSparkA { 0%, 100% { opacity: 0.25; transform: translateY(2px); } 50% { opacity: 1; transform: translateY(-5px); } }
+      @keyframes floatSparkB { 0%, 100% { opacity: 0.95; transform: translateY(-4px); } 50% { opacity: 0.2; transform: translateY(3px); } }
+      @keyframes altA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes altB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+      @keyframes starBobPx { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+      .poke-pop { transform-origin: 58px 144px; animation: pokePopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .poke-wobble { transform-origin: 58px 144px; animation: pokeWobbleLoop 3.4s ease-in-out 0.55s infinite; }
+      .biu-burst-once { transform-origin: 58px 100px; animation: pokeBiuBurst 0.85s ease-out both; }
+      .sn-sp-a { animation: floatSparkA 1.6s ease-in-out infinite; }
+      .sn-sp-b { animation: floatSparkB 1.9s ease-in-out infinite; }
+      .shadow-poke { transform-box: fill-box; transform-origin: center; animation: pokeShadow 3.4s ease-in-out 0.55s infinite; }
+      .px-star-bob { animation: starBobPx 1.9s ease-in-out infinite; }
+      .px-sa { animation: altA 0.9s steps(1, end) infinite; }
+      .px-sb { animation: altB 0.9s steps(1, end) infinite; }
+
+      .anchor      { overflow: visible; }
+      .hm-hero-rig { transform-box: view-box; transform-origin: 800px 120px; transform: scale(0.8); }
+      @media (max-height: 760px) { .hm-hero-rig { transform: translateY(-8px) scale(0.7); } }
+      @media (max-height: 620px) { .hm-hero-rig { transform: translateY(-16px) scale(0.6); } }
+      @media (max-height: 500px) { .hm-hero-rig { transform: translateY(-20px) scale(0.48); } }
+      @media (max-width: 900px)  { .hm-edge-l, .hm-edge-r { opacity: 0.72; } }
+      @media (max-width: 680px)  { .hm-edge-l, .hm-edge-r { opacity: 0.48; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .snow-1, .snow-2, .snow-3, .lantern-s, .lantern-g, .tw-1, .tw-2,
+        .h-aura, .poke-pop, .poke-wobble, .biu-burst-once, .sn-sp-a, .sn-sp-b,
+        .shadow-poke, .px-star-bob, .px-sa, .px-sb {
+          animation: none !important;
+        }
+        .biu-burst-once { opacity: 0 !important; }
+        .px-sa { opacity: 1 !important; }
+        .px-sb { opacity: 0 !important; }
+      }
+    </style>
+
+    <linearGradient id="freezeBeamHD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#96E4FF" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#D8F6FF" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="75%" stop-color="#D8F6FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#96E4FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="skyNightH" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#0B1124"/>
+      <stop offset="48%" stop-color="#141C30"/>
+      <stop offset="100%" stop-color="#141824"/>
+    </linearGradient>
+    <radialGradient id="centerGlowH" cx="0.5" cy="0.26" r="0.38">
+      <stop offset="0%" stop-color="#87C5FF" stop-opacity="0.22"/>
+      <stop offset="48%" stop-color="#F2A458" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#141824" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lMaskG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rMaskG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="hmLeft"><rect x="0" y="0" width="520" height="900" fill="url(#lMaskG)"/></mask>
+    <mask id="hmRight"><rect x="1080" y="0" width="520" height="900" fill="url(#rMaskG)"/></mask>
+
+    <linearGradient id="auroraHD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#76F0FF" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#6EB6FF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#9E82F5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="palaceStoneHD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#223052"/>
+      <stop offset="60%" stop-color="#17223B"/>
+      <stop offset="100%" stop-color="#10172B"/>
+    </linearGradient>
+    <linearGradient id="domeBlueHD" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#4A72B8"/>
+      <stop offset="50%" stop-color="#26407A"/>
+      <stop offset="100%" stop-color="#16254D"/>
+    </linearGradient>
+    <linearGradient id="gildedGoldHD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="52%" stop-color="#EBB45B"/>
+      <stop offset="100%" stop-color="#A86E28"/>
+    </linearGradient>
+    <linearGradient id="cathedralGlassHD" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#A8E2FF" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#FFE1A6" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#E69545" stop-opacity="0.46"/>
+    </linearGradient>
+    <radialGradient id="ambHaloH" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD086" stop-opacity="0.85"/>
+      <stop offset="34%" stop-color="#F2A04E" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#C96B32" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pineH" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1F2F4B"/>
+      <stop offset="100%" stop-color="#10182A"/>
+    </linearGradient>
+    <linearGradient id="snowH" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#E2EFFF"/>
+      <stop offset="60%" stop-color="#A6C1E6"/>
+      <stop offset="100%" stop-color="#6B87B3"/>
+    </linearGradient>
+    <linearGradient id="snowWarmH" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE8C8"/>
+      <stop offset="60%" stop-color="#D7BEAB"/>
+      <stop offset="100%" stop-color="#7B8BA8"/>
+    </linearGradient>
+    <linearGradient id="lanGlassH" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="50%" stop-color="#FFCA75"/>
+      <stop offset="100%" stop-color="#E6883E"/>
+    </linearGradient>
+
+    <linearGradient id="silverHairHD" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#EEF3FA"/>
+      <stop offset="52%" stop-color="#CAD4E6"/>
+      <stop offset="100%" stop-color="#96A5C2"/>
+    </linearGradient>
+    <linearGradient id="silverHairBackHD" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#CBD5E8"/>
+      <stop offset="55%" stop-color="#9BAAC8"/>
+      <stop offset="100%" stop-color="#7687AA"/>
+    </linearGradient>
+    <linearGradient id="crownBlueHD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7AB8FF"/>
+      <stop offset="48%" stop-color="#2D62D6"/>
+      <stop offset="100%" stop-color="#193482"/>
+    </linearGradient>
+    <linearGradient id="iceCrystalHD" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#B5E3FF"/>
+      <stop offset="100%" stop-color="#4585E6"/>
+    </linearGradient>
+    <linearGradient id="dressGradHD" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#EBF4FF"/>
+      <stop offset="55%" stop-color="#B8D5F8"/>
+      <stop offset="100%" stop-color="#84ACE8"/>
+    </linearGradient>
+    <linearGradient id="royalCapeHD" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#3563CC"/>
+      <stop offset="55%" stop-color="#1D3A8A"/>
+      <stop offset="100%" stop-color="#13265E"/>
+    </linearGradient>
+    <linearGradient id="furGradHD" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#E4EEFB"/>
+      <stop offset="100%" stop-color="#BDCEE6"/>
+    </linearGradient>
+    <linearGradient id="skinGradHD" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF5F0"/>
+      <stop offset="100%" stop-color="#F7DFD4"/>
+    </linearGradient>
+    <linearGradient id="goldGemHD" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFF7B8"/>
+      <stop offset="50%" stop-color="#FFD24C"/>
+      <stop offset="100%" stop-color="#DE8B1E"/>
+    </linearGradient>
+    <linearGradient id="starBodyHD" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="50%" stop-color="#FFD87A"/>
+      <stop offset="100%" stop-color="#F2A44D"/>
+    </linearGradient>
+    <radialGradient id="starGlowHD" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFE496" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#F2A44D" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F2A44D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night Sky Base + Soft Center Halo -->
+  <rect width="100%" height="100%" fill="url(#skyNightH)"/>
+  <rect width="100%" height="68%" fill="url(#centerGlowH)"/>
+
+  <!-- Subtle Starry Sky -->
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice">
+  <g fill="#E6F1FF">
+    <circle class="tw-1" cx="460" cy="76" r="1.8"/>
+    <circle class="tw-2" cx="628" cy="54" r="2.1"/>
+    <circle class="tw-1" cx="984" cy="66" r="2.0"/>
+    <circle class="tw-2" cx="1126" cy="96" r="1.7"/>
+    <circle class="tw-1" cx="556" cy="144" r="1.4"/>
+    <circle class="tw-2" cx="1044" cy="138" r="1.6"/>
+    <path d="M518 86 A22 22 0 1 0 544 112 A17 17 0 1 1 518 86 Z" fill="#FFF0C4" opacity="0.85"/>
+  </g>
+  </svg>
+
+  <!-- ================= LEFT EDGE: ZAPOLYARNY PALACE ARCH & AURORA ================= -->
+  <svg class="hm-edge-l" x="0" y="0" width="33%" height="100%" viewBox="0 0 520 900" preserveAspectRatio="xMinYMin slice">
+  <g mask="url(#hmLeft)">
+    <path d="M-20 26 C95 110 220 46 368 128 C428 162 470 185 510 205 L510 288 C405 248 282 182 152 212 C72 230 18 202 -20 162 Z" fill="url(#auroraHD)"/>
+    <circle class="lantern-g" cx="186" cy="258" r="195" fill="url(#ambHaloH)"/>
+    <!-- Hanging Snezhnaya Imperial Chandelier -->
+    <g class="lantern-s">
+      <line x1="186" y1="92" x2="186" y2="196" stroke="url(#gildedGoldHD)" stroke-width="2.6"/>
+      <path d="M168 208 Q186 190 204 208 Z" fill="url(#gildedGoldHD)" stroke="#5E401A" stroke-width="1.3"/>
+      <path d="M166 210 L206 210 L200 284 L172 284 Z" fill="url(#cathedralGlassHD)" stroke="url(#gildedGoldHD)" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M186 214 L198 247 L186 280 L174 247 Z" fill="none" stroke="#FFF4D1" stroke-width="1.6" opacity="0.88"/>
+      <ellipse cx="186" cy="249" rx="9" ry="16" fill="#FFFDF2" opacity="0.92"/>
+      <path d="M170 284 L202 284 L186 302 Z" fill="url(#gildedGoldHD)"/>
+    </g>
+    <!-- Zapolyarny Palace Left Gothic Arch & Cryo Rosette -->
+    <path d="M-10 -10 L390 -10 C310 52 228 112 170 198 C130 258 106 332 98 420 L98 910 L-10 910 Z" fill="url(#palaceStoneHD)" stroke="#5470A3" stroke-width="2"/>
+    <path d="M352 -10 C276 50 198 110 146 190 C108 248 86 322 78 410 L78 910" fill="none" stroke="url(#gildedGoldHD)" stroke-width="2.4" opacity="0.84"/>
+    <g transform="translate(66, 86)" stroke="url(#gildedGoldHD)" stroke-width="1.6" fill="none" opacity="0.84">
+      <circle cx="0" cy="0" r="28"/>
+      <path d="M0 -24 L0 24 M-24 0 L24 0 M-17 -17 L17 17 M17 -17 L-17 17"/>
+      <path d="M0 -14 L6 0 L0 14 L-6 0 Z" fill="#9BD8FF" fill-opacity="0.45"/>
+    </g>
+    <!-- Distant Left Onion Dome Spire -->
+    <g opacity="0.72">
+      <line x1="296" y1="298" x2="296" y2="342" stroke="url(#gildedGoldHD)" stroke-width="2.2"/>
+      <path d="M296 290 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#FFF0B8"/>
+      <path d="M296 336 C280 354 268 372 270 392 C272 408 282 418 296 418 C310 418 320 408 322 392 C324 372 312 354 296 336 Z" fill="url(#domeBlueHD)" stroke="#98C8F5" stroke-width="1.5"/>
+      <rect x="268" y="418" width="56" height="220" fill="#18233E" stroke="#425D8E" stroke-width="1.3"/>
+      <path d="M284 446 Q296 430 308 446 L308 494 L284 494 Z" fill="url(#cathedralGlassHD)" opacity="0.72"/>
+    </g>
+  </g>
+  </svg>
+
+  <!-- ================= RIGHT EDGE: ZAPOLYARNY ONION DOMES & CATHEDRAL ARCH ================= -->
+  <svg class="hm-edge-r" x="67%" y="0" width="33%" height="100%" viewBox="0 0 520 900" preserveAspectRatio="xMaxYMin slice">
+  <g transform="translate(-1080, 0)">
+  <g mask="url(#hmRight)">
+    <path d="M1620 26 C1505 110 1380 46 1232 128 C1172 162 1130 185 1090 205 L1090 288 C1195 248 1318 182 1448 212 C1528 230 1582 202 1620 162 Z" fill="url(#auroraHD)"/>
+    <circle cx="1450" cy="370" r="240" fill="url(#ambHaloH)" opacity="0.62"/>
+    <!-- Majestic Snezhnaya Onion-Dome Cathedral Tower -->
+    <g opacity="0.88">
+      <line x1="1336" y1="158" x2="1336" y2="218" stroke="url(#gildedGoldHD)" stroke-width="2.8"/>
+      <path d="M1336 146 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5 Z" fill="#FFF0B8"/>
+      <path d="M1336 210 C1314 234 1294 256 1298 284 C1302 306 1318 318 1336 318 C1354 318 1370 306 1374 284 C1378 256 1358 234 1336 210 Z" fill="url(#domeBlueHD)" stroke="#A6D4FF" stroke-width="1.8"/>
+      <path d="M1336 210 C1322 226 1308 242 1303 260 C1318 252 1336 252 1369 260 C1364 242 1350 226 1336 210 Z" fill="#E6F3FF" opacity="0.72"/>
+      <rect x="1296" y="318" width="80" height="20" fill="url(#gildedGoldHD)" opacity="0.88"/>
+      <rect x="1292" y="338" width="88" height="320" fill="url(#palaceStoneHD)" stroke="#4F6C9E" stroke-width="1.6"/>
+      <path d="M1308 372 Q1320 354 1332 372 L1332 444 L1308 444 Z" fill="url(#cathedralGlassHD)" opacity="0.84"/>
+      <path d="M1342 372 Q1354 354 1366 372 L1366 444 L1342 444 Z" fill="url(#cathedralGlassHD)" opacity="0.84"/>
+    </g>
+    <!-- Foreground Right Gothic Arch -->
+    <path d="M1610 -10 L1210 -10 C1290 52 1372 112 1430 198 C1470 258 1494 332 1502 420 L1502 910 L1610 910 Z" fill="url(#palaceStoneHD)" stroke="#5470A3" stroke-width="2"/>
+    <path d="M1248 -10 C1324 50 1402 110 1454 190 C1492 248 1514 322 1522 410 L1522 910" fill="none" stroke="url(#gildedGoldHD)" stroke-width="2.4" opacity="0.84"/>
+  </g>
+  </g>
+  </svg>
+
+  <!-- ================= HERO PIXEL ANASTASYA, CRYO THRONE AND STAR SPRITE ================= -->
+  <svg class="anchor" x="50%" y="0" width="1" height="1" overflow="visible">
+  <g transform="translate(-800, 0)">
+  <g class="hm-hero-rig">
+    <ellipse class="shadow-poke" cx="785" cy="252" rx="40" ry="5.5" fill="#090D18" opacity="0.46"/>
+    <circle class="h-aura" cx="892" cy="158" r="30" fill="url(#starGlowHD)"/>
+    <svg class="anchor" x="708" y="36" width="155.44" height="217.08" viewBox="0 0 116 162" overflow="visible" shape-rendering="crispEdges">
+      <g class="poke-pop">
+        <g class="poke-wobble">
+          <image x="15" y="59" width="72" height="89" style="image-rendering: pixelated;" href="data:image/png;base64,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"/>
+      <g class="sn-sp-a">
+        <path fill="#B8E8FF" d="M18 68h1v3h-1zM17 69h3v1h-3zM94 74h1v3h-1zM93 75h3v1h-3z"/>
+        <path fill="#FFFFFF" d="M18 69h1v1h-1zM94 75h1v1h-1z"/>
+      </g>
+      <g class="sn-sp-b">
+        <path fill="#FFE296" d="M88 54h1v3h-1zM87 55h3v1h-3zM24 128h1v3h-1zM23 129h3v1h-3z"/>
+        <path fill="#FFFFFF" d="M88 55h1v1h-1zM24 129h1v1h-1z"/>
+      </g>
+        </g>
+      </g>
+      <g class="biu-burst-once">
+        <circle cx="58" cy="100" r="22" fill="none" stroke="#B8E8FF" stroke-width="2" opacity="0.85"/>
+        <circle cx="58" cy="100" r="32" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+        <path fill="#FFFFFF" d="M57 54h2v6h-2zM55 56h6v2h-6zM22 76h2v6h-2zM20 78h6v2h-6zM92 78h2v6h-2zM90 80h6v2h-6zM26 124h2v6h-2zM24 126h6v2h-6zM88 124h2v6h-2zM86 126h6v2h-6z"/>
+        <path fill="#FFE296" d="M36 62h2v4h-2zM35 63h4v2h-4zM78 62h2v4h-2zM77 63h4v2h-4zM16 102h2v4h-2zM15 103h4v2h-4zM98 102h2v4h-2zM97 103h4v2h-4z"/>
+        <path fill="#B8E8FF" d="M44 138h2v4h-2zM43 139h4v2h-4zM72 138h2v4h-2zM71 139h4v2h-4z"/>
+      </g>
+    </svg>
+    <g class="px-star-bob">
+      <g transform="translate(875, 141) scale(2.2)" shape-rendering="crispEdges">
+        <g class="px-sa">
+          <path fill="#2F2B47" d="M6 0h2v1h-2zM5 1h1v1h-1zM8 1h1v1h-1zM4 2h1v2h-1zM9 2h1v2h-1zM3 4h1v1h-1zM10 4h1v2h-1zM1 5h2v1h-2zM11 5h2v1h-2zM0 6h1v3h-1zM13 6h1v3h-1zM4 7h1v1h-1zM9 7h1v1h-1zM1 9h1v1h-1zM12 9h1v1h-1zM2 10h2v1h-2zM10 10h2v1h-2zM4 11h1v2h-1zM10 11h1v1h-1zM9 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM6 14h2v1h-2z"/>
+          <path fill="#C98A2E" d="M6 1h2v1h-2zM5 2h1v2h-1zM8 2h1v2h-1zM4 4h1v1h-1zM9 4h1v2h-1zM3 5h1v1h-1zM1 6h2v1h-2zM10 6h3v1h-3zM1 7h1v2h-1zM12 7h1v2h-1zM2 9h2v1h-2zM10 9h2v1h-2zM4 10h1v1h-1zM5 11h1v2h-1zM9 11h1v1h-1zM8 12h1v1h-1zM6 13h2v1h-2z"/>
+          <path fill="#F4C458" d="M6 2h1v11h-1zM5 4h1v7h-1zM7 4h1v9h-1zM4 5h1v2h-1zM8 5h1v7h-1zM3 6h1v2h-1zM9 6h1v1h-1zM2 7h1v2h-1zM10 7h2v1h-2zM4 8h1v2h-1zM9 8h1v3h-1z"/>
+          <path fill="#FFF2B2" d="M7 2h1v1h-1zM8 4h1v1h-1z"/>
+          <path fill="#FFFFFF" d="M7 3h1v1h-1z"/>
+          <path fill="#FFAEBC" d="M3 8h1v1h-1zM10 8h2v1h-2z"/>
+        </g>
+        <g class="px-sb">
+          <path fill="#2F2B47" d="M6 0h2v1h-2zM5 1h1v1h-1zM8 1h1v1h-1zM4 2h1v2h-1zM9 2h1v2h-1zM3 4h1v1h-1zM10 4h1v2h-1zM1 5h2v1h-2zM11 5h2v1h-2zM0 6h1v3h-1zM13 6h1v3h-1zM4 7h1v1h-1zM9 7h1v1h-1zM1 9h1v1h-1zM12 9h1v1h-1zM2 10h2v1h-2zM10 10h2v1h-2zM4 11h1v2h-1zM10 11h1v1h-1zM9 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM6 14h2v1h-2z"/>
+          <path fill="#FFFFFF" d="M6 1h2v2h-2zM7 3h1v1h-1zM7 12h1v2h-1zM6 13h1v1h-1z"/>
+          <path fill="#C98A2E" d="M5 2h1v2h-1zM8 2h1v2h-1zM4 4h1v1h-1zM9 4h1v2h-1zM3 5h1v1h-1zM1 6h2v1h-2zM10 6h3v1h-3zM1 7h1v2h-1zM12 7h1v2h-1zM2 9h2v1h-2zM10 9h2v1h-2zM4 10h1v1h-1zM5 11h1v2h-1zM9 11h1v1h-1zM8 12h1v1h-1z"/>
+          <path fill="#F4C458" d="M6 3h1v10h-1zM5 4h1v7h-1zM7 4h1v8h-1zM4 5h1v2h-1zM8 5h1v7h-1zM3 6h1v2h-1zM9 6h1v1h-1zM2 7h1v2h-1zM10 7h2v1h-2zM4 8h1v2h-1zM9 8h1v3h-1z"/>
+          <path fill="#FFF2B2" d="M8 4h1v1h-1z"/>
+          <path fill="#FFAEBC" d="M3 8h1v1h-1zM10 8h2v1h-2z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  </g>
+  </svg>
+
+  <!-- Gentle Falling Snow -->
+  <svg x="0" y="0" width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice">
+  <g fill="#EAF3FF" opacity="0.78">
+    <g class="snow-1">
+      <circle cx="120" cy="80" r="3.2"/>
+      <circle cx="310" cy="220" r="2.2"/>
+      <circle cx="1310" cy="150" r="2.8"/>
+      <circle cx="1490" cy="310" r="3.0"/>
+    </g>
+    <g class="snow-2">
+      <circle cx="240" cy="40" r="2.5" fill="#FFE6BF"/>
+      <circle cx="420" cy="300" r="1.9"/>
+      <circle cx="1180" cy="250" r="2.1"/>
+      <circle cx="1420" cy="90" r="2.4"/>
+    </g>
+    <g class="snow-3">
+      <circle cx="80" cy="360" r="2.8"/>
+      <circle cx="1540" cy="420" r="2.6"/>
+      <circle cx="640" cy="100" r="1.8" opacity="0.5"/>
+      <circle cx="960" cy="120" r="1.8" opacity="0.5"/>
+    </g>
+  </g>
+  </svg>
+</svg>

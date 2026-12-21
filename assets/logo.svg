@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="badgeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19284B"/>
+      <stop offset="55%" stop-color="#284A88"/>
+      <stop offset="100%" stop-color="#5B95D6"/>
+    </linearGradient>
+    <radialGradient id="frostGlow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0%" stop-color="#C8ECFF" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#79B8F5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#79B8F5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crownBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BD4FF"/>
+      <stop offset="45%" stop-color="#3C74DF"/>
+      <stop offset="100%" stop-color="#1B398F"/>
+    </linearGradient>
+    <linearGradient id="iceCrystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#B9E4FF"/>
+      <stop offset="100%" stop-color="#4A8CE8"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7C8"/>
+      <stop offset="55%" stop-color="#FFD46B"/>
+      <stop offset="100%" stop-color="#F09F42"/>
+    </linearGradient>
+  </defs>
+  <!-- ~10% transparent margin baked in -->
+  <rect x="13" y="13" width="102" height="102" rx="26" fill="url(#badgeBg)" stroke="#D8EEFF" stroke-opacity="0.55" stroke-width="2.5"/>
+  <rect x="13" y="13" width="102" height="102" rx="26" fill="url(#frostGlow)"/>
+
+  <!-- Background ice sparkles -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="30" cy="34" r="2"/>
+    <circle cx="96" cy="30" r="1.8"/>
+    <circle cx="28" cy="86" r="1.7"/>
+    <path d="M36 26v6M33 29h6" stroke="#E4F4FF" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Anastasya's Iconic Kokoshnik Frost Crown (霜冕) -->
+  <g transform="translate(58, 70)">
+    <!-- Royal blue arched kokoshnik band -->
+    <path d="M-31 12 C-33 -12 -18 -27 0 -27 C18 -27 33 -12 31 12 L23 14 C24 -5 14 -16 0 -16 C-14 -16 -24 -5 -23 14 Z" fill="url(#crownBlue)" stroke="#D9F0FF" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Central tall ice crystal snowflake spire -->
+    <path d="M0 -42 L5 -24 L15 -22 L5 -17 L0 -7 L-5 -17 L-15 -22 L-5 -24 Z" fill="url(#iceCrystal)" stroke="#2554B8" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Left & Right frost crystal peaks -->
+    <path d="M-24 -22 L-16 -14 L-12 -22 L-14 -10 L-22 -8 L-20 -15 Z" fill="url(#iceCrystal)" stroke="#2554B8" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M24 -22 L16 -14 L12 -22 L14 -10 L22 -8 L20 -15 Z" fill="url(#iceCrystal)" stroke="#2554B8" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Forehead crystal drop & golden collar gem hint -->
+    <path d="M0 -8 L3.5 -1 L0 7 L-3.5 -1 Z" fill="#B5E5FF" stroke="#2D66CF" stroke-width="1.1"/>
+    <ellipse cx="0" cy="20" rx="7.5" ry="4.5" fill="url(#starGrad)" stroke="#FFF2BD" stroke-width="1.3"/>
+  </g>
+
+  <!-- Cute Floating Star Sprite -->
+  <g transform="translate(92, 54)">
+    <circle cx="0" cy="0" r="14" fill="#FFD97D" opacity="0.28"/>
+    <path d="M0 -12 C2.4 -4.6 4.6 -2.4 12 0 C4.6 2.4 2.4 4.6 0 12 C-2.4 4.6 -4.6 2.4 -12 0 C-4.6 -2.4 -2.4 -4.6 0 -12 Z" fill="url(#starGrad)" stroke="#FFFDF2" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle cx="-2.8" cy="-0.4" r="1.1" fill="#3B2A1A"/>
+    <circle cx="2.8" cy="-0.4" r="1.1" fill="#3B2A1A"/>
+    <ellipse cx="-4.8" cy="1.7" rx="1.4" ry="0.8" fill="#FF928B" opacity="0.72"/>
+    <ellipse cx="4.8" cy="1.7" rx="1.4" ry="0.8" fill="#FF928B" opacity="0.72"/>
+  </g>
+</svg>
