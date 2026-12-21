@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File install.ps1 -WithHotkey
 ### 方式 3（一行 `git clone` 手动安装）
 
 ```bash
-git clone https://github.com/lucian-helios/test.git ~/.gemini/config/plugins/winter-hearth-theme
+git clone https://github.com/lucian-helios/antigravity-winter-hearth-theme.git ~/.gemini/config/plugins/winter-hearth-theme
 ```
 
 安装完成后：
@@ -100,16 +100,16 @@ git clone https://github.com/lucian-helios/test.git ~/.gemini/config/plugins/win
 
 ---
 
-## 致谢与版权声明（Credits & Disclaimer）
+##致谢与版权声明（Credits & Disclaimer）
 
-- 本项目为**非商用开源分享**，受社区前辈们的 Antigravity 主题美化与像素创作启发而制作，在此向所有乐于折腾与分享的创作者致谢！
-- 灵感来源与参考致谢：
+- **特别鸣谢**：
+  - 感谢 **[@yiqiangchen2026](https://github.com/yiqiangchen2026)** 与开源项目 **[pixel-ai-chan](https://github.com/yiqiangchen2026/pixel-ai-chan)** 在像素小人主题制作思路上的先驱启发与开源分享！
+  - 感谢 **Google Antigravity（猫猫 🐾）** 一路并肩共创——从至冬宫壁纸绘制、像素安娜与雪人甜筒精灵打磨、冰晶王座与桌案动画、三态生命周期 Hook 到打包发布全流程协力实现（以及协助起草文档的 DeepSeek「鱼」🐳）。
+  - 本项目为**非商用开源分享**，希望能把这份冬日暖雪的小确幸继续传递下去，让更多 Antigravity 用户一键拥有属于自己的桌面小人。
 
-  <!-- 在此处补充你参考的原作者 / 帖子 / 仓库链接 -->
-
-- 《原神》角色**安娜丝塔夏**及**至冬**相关元素版权归 **米哈游（HoYoverse）** 所有。
-- 本仓库中的角色像素形象与雪人同人形象仅供个人学习与界面美化交流使用，**严禁任何商业用途**。若原作者或版权方认为内容不妥，请联系删除。
-
+- **版权说明**：
+  - 《原神》角色**安娜丝塔夏**及**至冬**相关元素版权归 **米哈游（HoYoverse）** 所有。
+  - 本仓库中的角色像素形象与雪人同人形象仅供个人学习与界面美化交流使用，**严禁任何商业用途**。若原作者或版权方认为内容不妥，请联系删除。
 ---
 
 ## 许可证
